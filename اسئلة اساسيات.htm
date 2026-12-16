@@ -1,0 +1,1463 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no" />
+<title>Fundamentals of Nursing QBank</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg1:#16191f;--bg2:#16191f;--bg3:#16191f;
+  --bg-card:#1f242d;--bg-surface:#252b36;--border-card:#323946;
+  --primary:#6c92b8;--primary-dark:#54779c;--accent:#b89c5e;
+  --danger:#b86565;--success:#5c946b;--text:#d5dbe3;--muted:#9aa4b2;
+  --radius:16px;--shadow:0 4px 14px rgba(0,0,0,0.28);--glow:none;--max-width:600px;
+}
+body.light{
+  --bg1:#d8dde3;--bg2:#d8dde3;--bg3:#d8dde3;
+  --bg-card:#e5e8ec;--bg-surface:#eceef1;--border-card:#c2c9d2;
+  --primary:#456888;--primary-dark:#375470;--accent:#9a7b3e;
+  --danger:#9a4b4b;--success:#3f6e49;--text:#2c323b;--muted:#4e5764;
+  --shadow:0 2px 10px rgba(30,41,59,0.08);--glow:none;
+  background:#d8dde3!important;background-image:none!important;animation:none!important;
+}
+body{font-family:"Segoe UI","Cairo","Tahoma",sans-serif;background:var(--bg1);min-height:100vh;color:var(--text);display:flex;flex-direction:column;align-items:center;padding:12px 10px;transition:background .4s,color .3s}
+.app{width:100%;max-width:var(--max-width);position:relative;z-index:1}
+.top-header{text-align:center;padding:8px 0 4px}
+.top-header h1{font-size:1.8rem;font-weight:800;color:var(--text)}
+.top-header .sub{font-size:.9rem;color:var(--primary);font-weight:600}
+.top-header .creator{font-size:.7rem;color:var(--muted);margin-top:4px}
+.top-header .creator .name{color:var(--text);font-weight:700}
+.theme-toggle-wrap{display:flex;justify-content:flex-end;margin-bottom:6px}
+.theme-toggle{display:flex;background:var(--bg-card);border:1px solid var(--border-card);border-radius:30px;padding:3px;gap:2px}
+.theme-toggle button{background:transparent;border:none;padding:4px 14px;border-radius:30px;font-size:.8rem;color:var(--muted);cursor:pointer;transition:.3s}
+.theme-toggle button.active{background:var(--primary);color:#eceef1;font-weight:700}
+.card{background:var(--bg-card);border:1px solid var(--border-card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 14px;margin-bottom:14px;transition:transform .2s,background .3s,border .3s;color:var(--text)}
+.card-title{margin:0 0 12px;font-size:1rem;border-inline-start:3px solid var(--primary);padding-inline-start:10px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.card-title i{color:var(--accent);margin-left:6px}
+.card-title .select-all-btn{background:var(--bg-surface);border:1px solid var(--border-card);color:var(--text);border-radius:10px;padding:3px 10px;font-size:.7rem;cursor:pointer;transition:.2s;font-weight:600}
+.card-title .select-all-btn:hover{background:var(--primary);color:#eceef1;border-color:var(--primary)}
+.action-icons{display:flex;justify-content:space-around;gap:6px;flex-wrap:wrap}
+.action-icon{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:6px 14px;border-radius:12px;border:1.5px solid transparent;background:transparent;color:var(--muted);font-size:.7rem;font-weight:600;min-width:56px}
+.action-icon .icon{font-size:1.5rem}
+.action-icon .label{font-size:.55rem}
+.action-icon.active{border-color:var(--primary);background:var(--bg-surface);color:var(--text)}
+.sub-options{display:none;padding:8px 10px;margin-top:6px;background:var(--bg-surface);border-radius:12px;border:1px solid var(--border-card);flex-wrap:wrap;gap:6px;justify-content:center}
+.sub-options.show{display:flex}
+.sub-options .action-btn{border:1px solid var(--border-card);background:var(--bg-card);border-radius:12px;padding:5px 16px;font-size:.75rem;font-weight:600;color:var(--muted);cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.sub-options .action-btn.active{border-color:var(--primary);background:var(--primary);color:#eceef1}
+
+.section-list{display:flex;flex-direction:column;gap:10px;max-height:none;overflow:visible}
+.lecture-group{border:1px solid var(--border-card);border-radius:12px;background:var(--bg-surface);overflow:hidden}
+.lecture-header{display:flex;align-items:center;justify-content:space-between;padding:10px;gap:8px;cursor:pointer;background:var(--bg-surface);border-bottom:1px solid transparent}
+.lecture-group.expanded .lecture-header{border-bottom-color:var(--border-card)}
+.lec-check-wrap{display:inline-flex;align-items:center;justify-content:center;padding:3px;cursor:pointer;flex-shrink:0}
+.lec-check{width:19px;height:19px;border-radius:5px;border:1.5px solid var(--muted);display:inline-flex;align-items:center;justify-content:center;font-size:.68rem;color:#eceef1;background:var(--bg-card)}
+.lecture-header.active .lec-check{background:var(--primary);border-color:var(--primary)}
+.lecture-header.partial .lec-check{background:var(--accent);border-color:var(--accent)}
+.lec-title-wrap{flex:1;min-width:0;text-align:right}
+.lec-title{font-size:.88rem;font-weight:700;line-height:1.4;color:var(--text);display:block}
+.lec-sub-meta{font-size:.72rem;color:var(--muted);margin-top:2px;display:block}
+.lec-actions{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.lec-expand-icon{color:var(--muted);font-size:.82rem;transition:transform .2s;margin-inline-start:2px}
+.lecture-group.expanded .lec-expand-icon{transform:rotate(180deg)}
+.lecture-parts{display:none;flex-direction:column;gap:6px;padding:8px;background:var(--bg-card)}
+.lecture-group.expanded .lecture-parts{display:flex}
+.section-item{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--border-card);border-radius:10px;padding:8px 10px;cursor:pointer;transition:all .15s;font-size:.85rem;color:var(--text);gap:7px;background:var(--bg-surface)}
+.section-item.active{border-color:var(--primary);background:var(--bg-surface)}
+.part-check-btn{width:19px;height:19px;border-radius:5px;border:1.5px solid var(--muted);background:var(--bg-card);color:transparent;display:inline-flex;align-items:center;justify-content:center;font-size:.65rem;cursor:pointer;flex-shrink:0}
+.section-item.active .part-check-btn{background:var(--primary);border-color:var(--primary);color:#eceef1}
+.section-item .sec-title{flex:1;min-width:0;text-align:right;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.section-item .part-ar{direction:rtl;text-align:right;font-size:.84rem;font-weight:700;color:var(--text)}
+.section-item .part-en{direction:ltr;text-align:left;font-size:.74rem;color:var(--muted);font-weight:600}
+.part-btns{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.play-part-btn{background:var(--primary);border:none;color:#eceef1;cursor:pointer;font-size:.72rem;padding:4px 8px;border-radius:8px;display:inline-flex;align-items:center;gap:3px;font-weight:700}
+.section-item .cnt,.lecture-header .cnt{background:var(--bg-card);border:1px solid var(--border-card);color:var(--text);border-radius:20px;padding:2px 8px;font-size:.7rem;font-weight:700;min-width:32px;text-align:center}
+.lecture-header .info-btn,.section-item .info-btn{background:none;border:none;color:var(--muted);cursor:pointer;font-size:1rem;padding:0 4px}
+.lecture-header .info-btn:hover,.section-item .info-btn:hover{color:var(--primary)}
+
+#section-explanation{margin-top:12px;padding:16px;background:var(--bg-surface);border-radius:var(--radius);border:1px solid var(--border-card);display:none}
+#section-explanation.show{display:block}
+.explain-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.explain-controls{display:flex;gap:6px;align-items:center}
+.explain-controls .lang-btn{background:var(--bg-card);border:1px solid var(--border-card);color:var(--muted);padding:4px 10px;border-radius:20px;font-size:.7rem;cursor:pointer;font-weight:600}
+.explain-controls .lang-btn.active{border-color:var(--primary);background:var(--primary);color:#eceef1}
+.explain-controls .close-explain{background:none;border:none;color:var(--muted);font-size:1.2rem;cursor:pointer}
+.explain-controls .close-explain:hover{color:var(--danger)}
+#explain-text{font-size:.9rem;line-height:2;color:var(--text);background:var(--bg-card);border:1px solid var(--border-card);padding:12px;border-radius:10px;min-height:60px;white-space:pre-wrap}
+#explain-text.en{direction:ltr;text-align:left}
+#explain-text.ar{direction:rtl;text-align:right}
+
+.big-btn{width:100%;padding:14px;border:none;border-radius:12px;background:var(--primary);color:#eceef1;font-size:1rem;font-weight:700;cursor:pointer;box-shadow:var(--shadow);transition:all .15s;position:relative;overflow:hidden;margin-bottom:14px}
+.big-btn.secondary{background:var(--bg-surface);color:var(--text);border:1px solid var(--border-card)}
+.big-btn.warn{background:var(--accent);color:#eceef1}
+.big-btn.danger{background:var(--danger);color:#eceef1}
+.big-btn:disabled{opacity:.5;cursor:not-allowed}
+.stats-row{display:flex;justify-content:space-around;gap:8px;text-align:center;margin:6px 0}
+.stats-row .stat .num{font-size:1.4rem;font-weight:800;color:var(--text)}
+.stats-row .stat .lbl{font-size:.7rem;color:var(--muted)}
+.progress-stats{display:flex;align-items:center;gap:16px}
+.progress-ring{position:relative;width:70px;height:70px;flex-shrink:0}
+.progress-ring svg{transform:rotate(-90deg);width:70px;height:70px}
+.progress-ring .bg{fill:none;stroke:var(--border-card);stroke-width:6}
+.progress-ring .fg{fill:none;stroke:var(--primary);stroke-width:6;stroke-linecap:round;stroke-dasharray:176;stroke-dashoffset:176;transition:stroke-dashoffset .6s}
+.progress-ring .center-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:700;color:var(--text)}
+.weak-link{margin-top:10px;font-size:.75rem;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:6px}
+.weak-link i{color:var(--accent)}
+.action-row-bottom{display:flex;gap:8px;margin-top:10px}
+.action-row-bottom .big-btn{flex:1;font-size:.75rem;padding:8px;margin-top:0;margin-bottom:0}
+
+#screen-quiz,#screen-results{display:none}
+#screen-quiz.active,#screen-results.active{display:block}
+.quiz-meta{display:flex;justify-content:space-between;align-items:center;font-size:.75rem;color:var(--muted);margin-bottom:8px}
+#timer-badge{font-weight:600;font-size:.8rem;background:var(--bg-card);padding:2px 12px;border-radius:30px;border:1px solid var(--border-card);color:var(--text)}
+#timer-badge.warn{background:rgba(184,156,94,0.18);border-color:var(--accent);color:var(--accent)}
+#timer-badge.danger{background:rgba(184,101,101,0.2);border-color:var(--danger);color:var(--danger);animation:pulse .7s infinite alternate}
+@keyframes pulse{0%{opacity:1}100%{opacity:.5}}
+.progress-wrap{background:var(--border-card);border-radius:30px;height:4px;overflow:hidden;margin-bottom:12px}
+.progress-bar{height:100%;background:var(--primary);width:0%;transition:width .3s}
+
+.quiz-part-nav{display:flex;align-items:center;gap:6px;margin-bottom:10px;background:var(--bg-card);border:1px solid var(--border-card);padding:6px 8px;border-radius:12px}
+.part-nav-btn{background:var(--bg-surface);border:1px solid var(--border-card);color:var(--text);border-radius:8px;padding:6px 9px;font-size:.76rem;font-weight:700;cursor:pointer;flex-shrink:0}
+.part-nav-btn:disabled{opacity:.4;cursor:not-allowed}
+.part-select{flex:1;min-width:0;background:var(--bg-surface);color:var(--text);border:1px solid var(--border-card);border-radius:8px;padding:6px 8px;font-size:.8rem;font-weight:600;font-family:inherit}
+
+.grid-toggle-btn{background:var(--bg-surface);border:1px solid var(--border-card);color:var(--text);padding:3px 10px;border-radius:20px;font-size:.75rem;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-weight:600;transition:.2s}
+.grid-toggle-btn:hover{border-color:var(--primary)}
+#questions-grid-container{margin-bottom:12px;padding:12px;background:var(--bg-card);border-radius:12px;border:1px solid var(--border-card);display:none}
+#questions-grid-container.show{display:block}
+.grid-title{font-size:.75rem;color:var(--muted);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.q-grid-scroll{max-height:240px;overflow-y:auto;padding-inline-end:4px}
+.q-grid-group-title{font-size:.75rem;font-weight:700;color:var(--text);margin:8px 0 5px;padding-bottom:3px;border-bottom:1px solid var(--border-card);direction:ltr;text-align:left}
+.q-grid-group-title:first-child{margin-top:0}
+.q-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:6px;direction:ltr}
+.grid-btn{width:100%;height:34px;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:.8rem;font-weight:700;border:1px solid var(--border-card);background:var(--bg-surface);color:var(--text);cursor:pointer;transition:all .15s}
+.grid-btn:hover{border-color:var(--primary);color:var(--primary)}
+.grid-btn.current{border:2px solid var(--primary)!important;font-weight:900}
+.grid-btn.answered-correct{background:var(--success)!important;border-color:var(--success)!important;color:#eceef1!important}
+.grid-btn.answered-wrong{background:var(--danger)!important;border-color:var(--danger)!important;color:#eceef1!important}
+
+.q-header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.q-tag{display:inline-block;background:var(--bg-surface);color:var(--text);font-size:.68rem;font-weight:700;padding:3px 12px;border-radius:30px;border:1px solid var(--border-card)}
+.q-en{font-size:1.04rem;font-weight:700;color:var(--text);margin-bottom:8px;line-height:1.65;direction:ltr;text-align:left;word-wrap:break-word}
+.q-ar{font-size:.95rem;color:var(--text);background:var(--bg-surface);border-inline-start:3px solid var(--primary);padding:9px 11px;border-radius:8px;margin-bottom:14px;line-height:1.75;direction:rtl;text-align:right;word-wrap:break-word;font-weight:600}
+
+.options{display:flex;flex-direction:column;gap:8px}
+.options.tf-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.options.tf-grid .option{align-items:center;text-align:center;padding:16px 10px}
+.options.tf-grid .option .opt-en,.options.tf-grid .option .opt-ar{text-align:center}
+.option{display:flex;flex-direction:column;align-items:stretch;gap:4px;border:1px solid var(--border-card);border-radius:12px;padding:10px 14px;cursor:pointer;transition:all .15s;background:var(--bg-surface);direction:ltr}
+.option .opt-en{font-weight:700;color:var(--text);font-size:.94rem;direction:ltr;text-align:left}
+.option .opt-ar{color:var(--muted);font-size:.86rem;direction:rtl;text-align:right;font-weight:600}
+.option .mark{display:none}
+.option.selected{border:2px solid var(--primary);background:var(--bg-surface)}
+.option.correct{border:2px solid var(--success);background:rgba(63,110,73,0.14)}
+.option.wrong{border:2px solid var(--danger);background:rgba(154,75,75,0.14)}
+.option.disabled{cursor:default;opacity:.88}
+
+.feedback-box{margin-top:12px;padding:12px;border-radius:12px;font-size:.85rem;line-height:1.6;background:var(--bg-surface);color:var(--text);border:1px solid var(--border-card)}
+.feedback-box.correct{border-inline-start:4px solid var(--success)}
+.feedback-box.wrong{border-inline-start:4px solid var(--danger)}
+.feedback-box .fb-title{font-weight:700;margin-bottom:4px}
+.nav-row{display:flex;gap:8px;margin-top:12px}
+.nav-row .big-btn{flex:1;margin-top:0;margin-bottom:0;font-size:.85rem;padding:10px}
+
+.score-circle{width:120px;height:120px;border-radius:50%;margin:8px auto 14px;display:flex;align-items:center;justify-content:center;flex-direction:column;background:conic-gradient(var(--primary) calc(var(--pct)*1%),var(--border-card) 0);position:relative}
+.score-circle::before{content:"";position:absolute;width:90px;height:90px;background:var(--bg-card);border-radius:50%}
+.score-circle .pct{position:relative;font-size:1.8rem;font-weight:900;color:var(--text)}
+.score-circle .lbl{position:relative;font-size:.7rem;color:var(--muted)}
+.mistake-item{border:1px solid var(--border-card);border-radius:12px;padding:12px;margin-bottom:10px;background:var(--bg-surface)}
+.mistake-item .m-q{font-weight:700;margin-bottom:2px;direction:ltr;text-align:left}
+.mistake-item .m-you{color:var(--danger);font-size:.8rem}
+.mistake-item .m-correct{color:var(--success);font-size:.8rem}
+.mistake-toggle{background:none;border:1px solid var(--border-card);border-radius:8px;padding:4px 12px;cursor:pointer;color:var(--text);font-size:.75rem;margin-top:6px}
+.mistake-detail{margin-top:10px;border:1px solid var(--border-card);border-radius:10px;padding:12px;background:var(--bg-card);direction:ltr;text-align:left}
+.mistake-detail .opt-row{display:flex;align-items:center;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border-card)}
+.mistake-detail .opt-row:last-child{border-bottom:none}
+.mistake-detail .opt-label{flex:1}
+.mistake-detail .opt-status{font-size:1rem;margin-left:8px}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:.7rem;margin-top:20px;margin-bottom:8px;opacity:.75}
+footer .name{color:var(--primary);font-weight:700}
+
+.word-en{display:inline-block;cursor:default;transition:background .15s,transform .1s;padding:1px 2px;border-radius:4px;direction:ltr}
+.word-en:active{background:rgba(108,146,184,0.2);transform:scale(.97)}
+.word-en.speaking{background:rgba(184,156,94,0.25)}
+.speech-hint{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--bg-card);color:var(--text);padding:6px 18px;border-radius:30px;font-size:.8rem;pointer-events:none;opacity:0;transition:opacity .3s;z-index:999;border:1px solid var(--border-card)}
+.speech-hint.show{opacity:1}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,0.22);transform:scale(0);animation:rippleAnim .5s linear;pointer-events:none}
+@keyframes rippleAnim{to{transform:scale(3);opacity:0}}
+.tf-badge{display:inline-block;font-size:.6rem;font-weight:700;padding:1px 8px;border-radius:12px;margin-right:6px;background:rgba(108,146,184,0.18);color:var(--primary)}
+
+.pdf-all-btn{background:var(--bg-surface);border:1px solid var(--border-card);color:var(--danger);border-radius:10px;padding:3px 10px;font-size:.72rem;cursor:pointer;transition:.15s;font-weight:700;display:inline-flex;align-items:center;gap:4px}
+.pdf-all-btn:hover{background:var(--danger);color:#eceef1;border-color:var(--danger)}
+.pdf-btn{background:var(--bg-card);border:1px solid var(--border-card);color:var(--danger);cursor:pointer;font-size:.72rem;padding:4px 7px;border-radius:8px;display:inline-flex;align-items:center;gap:3px;font-weight:700;transition:.15s;flex-shrink:0}
+.pdf-btn:hover{background:var(--danger);color:#eceef1;border-color:var(--danger)}
+.pdf-modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.62);display:none;align-items:center;justify-content:center;z-index:1000;padding:16px}
+.pdf-modal-backdrop.show{display:flex}
+.pdf-modal{width:100%;max-width:440px;background:var(--bg-card);border:1px solid var(--border-card);border-radius:16px;padding:18px 16px;color:var(--text);box-shadow:var(--shadow)}
+.pdf-modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border-card)}
+.pdf-modal-title{font-size:1rem;font-weight:800;display:flex;align-items:center;gap:8px;color:var(--text)}
+.pdf-modal-title i{color:var(--danger)}
+.pdf-modal-close{background:none;border:none;color:var(--muted);font-size:1.2rem;cursor:pointer;padding:4px}
+.pdf-modal-sub{font-size:.82rem;color:var(--muted);margin-bottom:12px;line-height:1.5}
+.pdf-opt-group{margin-bottom:12px}
+.pdf-opt-label{font-size:.78rem;font-weight:700;margin-bottom:6px;display:block;color:var(--text)}
+.pdf-radio-list{display:flex;flex-direction:column;gap:6px}
+.pdf-radio-item,.pdf-check-row{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--border-card);border-radius:10px;cursor:pointer;font-size:.82rem;background:var(--bg-surface);color:var(--text)}
+.pdf-radio-item input,.pdf-check-row input{accent-color:var(--primary);cursor:pointer;width:16px;height:16px}
+.pdf-progress-wrap{display:none;margin:10px 0 12px;padding:10px;border-radius:10px;background:var(--bg-surface);border:1px solid var(--border-card)}
+.pdf-progress-wrap.show{display:block}
+.pdf-progress-text{font-size:.78rem;margin-bottom:6px;font-weight:700;color:var(--primary);text-align:center}
+.pdf-progress-track{height:6px;border-radius:10px;background:var(--border-card);overflow:hidden}
+.pdf-progress-fill{height:100%;width:0%;background:var(--primary);transition:width .2s}
+.pdf-actions{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.pdf-actions .big-btn{margin-bottom:0;padding:11px;font-size:.9rem}
+
+#print-area{display:none;background:#fff;color:#1e293b;direction:rtl;font-family:"Tahoma","Segoe UI","Cairo",sans-serif}
+.pdf-page-box{width:1400px!important;background:#fff;color:#1e293b;padding:16px 22px!important;font-family:"Tahoma","Segoe UI","Cairo",sans-serif;direction:rtl}
+.pdf-doc-header{border:1.5px solid #375470;border-radius:8px;padding:8px 12px;margin-bottom:8px;background:#f1f5f9;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.pdf-doc-header h2{font-size:20px!important;color:#1e293b;margin:0}
+.pdf-doc-header .pdf-meta{font-size:14px!important;color:#475569}
+.pdf-q-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;align-items:start;direction:ltr!important}
+.pdf-part-banner{grid-column:1 / -1;background:#e2e8f0;border-inline-start:4px solid #375470;border-radius:6px;padding:6px 10px;margin:2px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;break-inside:avoid;page-break-inside:avoid}
+.pdf-part-banner .pb-en{direction:ltr;text-align:left;font-size:20px!important;font-weight:800;color:#1e293b}
+.pdf-part-banner .pb-ar{direction:rtl;text-align:right;font-size:16px!important;color:#475569;font-weight:700}
+.pdf-q-card{border:1px solid #cbd5e1;border-radius:8px!important;padding:8px 10px!important;background:#fff;break-inside:avoid;page-break-inside:avoid}
+.pdf-q-en{direction:ltr;text-align:left;unicode-bidi:isolate;font-size:20px!important;font-weight:700;color:#0f172a;line-height:1.32!important;margin-bottom:3px}
+.pdf-q-tag-inline{display:inline-block;font-size:12px!important;font-weight:700;padding:1px 6px;border-radius:5px;background:#e2e8f0;color:#1e293b;margin-inline-start:6px;vertical-align:middle}
+.pdf-q-ar{direction:rtl;text-align:right;unicode-bidi:isolate;font-size:16px!important;color:#334155;line-height:1.38!important;margin-bottom:5px}
+.pdf-opts{display:flex;flex-direction:column;gap:3px}
+.pdf-opts.pdf-opts-tf{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.pdf-opt{display:flex;flex-direction:row;direction:ltr;align-items:baseline;justify-content:space-between;gap:8px;padding:4px 8px!important;border:1px solid #e2e8f0;border-radius:5px;background:#f8fafc}
+.pdf-opt.correct{background:#ecfdf5;border-color:#10b981;color:#065f46;font-weight:700}
+.pdf-opt-en{direction:ltr;text-align:left;unicode-bidi:isolate;flex:1;font-size:20px!important;line-height:1.32!important}
+.pdf-opt-ar{direction:rtl;text-align:right;unicode-bidi:isolate;flex:1;color:#475569;font-size:16px!important;line-height:1.38!important}
+.pdf-opt.correct .pdf-opt-ar{color:#065f46}
+.pdf-explain{margin-top:5px!important;padding:5px 8px!important;background:#fffbeb;border:1px solid #fde68a;border-radius:5px;font-size:16px!important;color:#78350f;direction:rtl;text-align:right;line-height:1.38!important}
+.pdf-page-footer{margin-top:8px!important;padding-top:5px!important;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;font-size:13px!important;color:#64748b}
+.pdf-key-title{font-size:18px!important;font-weight:800;color:#1e293b;margin:4px 0 8px;border-bottom:2px solid #375470;padding-bottom:4px}
+.pdf-key-grid{display:grid;grid-template-columns:repeat(6,1fr)!important;gap:6px!important;direction:ltr}
+.pdf-key-item{border:1px solid #cbd5e1;border-radius:5px;padding:5px 6px!important;font-size:16px!important;background:#f8fafc;text-align:center;font-weight:700;color:#0f172a}
+.pdf-print-page{width:1400px;background:#fff}
+
+@media print{
+  @page{size:A4 portrait;margin:5mm}
+  body{background:#fff!important;color:#1e293b!important;padding:0!important;display:block!important}
+  .app,.pdf-modal-backdrop,#speech-hint{display:none!important}
+  #print-area{display:block!important;width:100%}
+  .pdf-print-page{width:1400px!important;zoom:0.53;break-after:page;page-break-after:always;break-inside:avoid;page-break-inside:avoid}
+  .pdf-print-page:last-child{break-after:auto;page-break-after:auto}
+}
+@media(max-width:480px){
+  body{padding:8px 6px}.app{max-width:100%}.top-header h1{font-size:1.5rem}.card{padding:12px 10px}
+  .action-icon{padding:4px 8px;min-width:44px}.action-icon .icon{font-size:1.2rem}
+  .q-en{font-size:.95rem}.q-ar{font-size:.86rem}.option{padding:8px 10px}
+  .big-btn{font-size:.85rem;padding:10px}
+  .score-circle{width:100px;height:100px}.score-circle::before{width:75px;height:75px}.score-circle .pct{font-size:1.5rem}
+  .progress-ring{width:56px;height:56px}.progress-ring svg{width:56px;height:56px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top-header">
+    <h1>
+        استعِن باللَّهِ ولا تعجِزْ
+</h1>
+    <div class="sub">Fundamentals of Nursing QBank</div>
+    <div class="creator"><i class="fas fa-user-nurse"></i> Created by <span class="name">MR. YASSIN THARWAT</span></div>
+  </div>
+
+  <div class="theme-toggle-wrap">
+    <div class="theme-toggle" id="themeToggle">
+      <button data-theme="dark" onclick="setTheme('dark')"><i class="fas fa-moon"></i></button>
+      <button class="active" data-theme="light" onclick="setTheme('light')"><i class="fas fa-sun"></i></button>
+    </div>
+  </div>
+
+  <div id="main-screen">
+    <div class="card">
+      <div class="card-title"><i class="fas fa-sliders-h"></i> الإجراءات</div>
+      <div class="action-icons">
+        <div class="action-icon active" data-target="modeOptions" onclick="toggleOptions('modeOptions')"><span class="icon">🎯</span><span class="label">المذاكرة</span></div>
+        <div class="action-icon" data-target="orderOptions" onclick="toggleOptions('orderOptions')"><span class="icon">🔀</span><span class="label">الترتيب</span></div>
+        <div class="action-icon" data-target="langOptions" onclick="toggleOptions('langOptions')"><span class="icon">🌐</span><span class="label">اللغة</span></div>
+        <div class="action-icon" data-target="timerOptions" onclick="toggleOptions('timerOptions')"><span class="icon">⏱️</span><span class="label">المؤقت</span></div>
+      </div>
+      <div id="modeOptions" class="sub-options show"><button class="action-btn active" data-mode="practice" onclick="selectMode('practice')">تدريب</button><button class="action-btn" data-mode="test" onclick="selectMode('test')">اختبار</button></div>
+      <div id="orderOptions" class="sub-options"><button class="action-btn active" data-order="device" onclick="selectOrder('device')">بالترتيب</button><button class="action-btn" data-order="random" onclick="selectOrder('random')">عشوائي</button></div>
+      <div id="langOptions" class="sub-options"><button class="action-btn active" data-translate="yes" onclick="selectTranslate('yes')">ترجمة</button><button class="action-btn" data-translate="no" onclick="selectTranslate('no')">EN</button></div>
+      <div id="timerOptions" class="sub-options"><button class="action-btn active" data-timer="0" onclick="selectTimer(0)">تثبيت</button><button class="action-btn" data-timer="5" onclick="selectTimer(5)">5s</button><button class="action-btn" data-timer="10" onclick="selectTimer(10)">10s</button></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span><i class="fas fa-layer-group"></i> الأجزاء المختارة</span>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+          <button class="select-all-btn" id="expandAllBtn" type="button" onclick="toggleExpandAll()">فتح الكل</button>
+          <button class="pdf-all-btn" id="pdfSelectedBtn" type="button" onclick="openPdfModalForSelected()"><i class="fas fa-file-pdf"></i> PDF المحدد</button>
+          <button class="select-all-btn" id="selectAllBtn" type="button" onclick="toggleAllSections()">إلغاء الكل</button>
+        </div>
+      </div>
+      <div id="section-list" class="section-list"></div>
+      <div id="section-explanation">
+        <div class="explain-header">
+          <h3 id="explain-title"></h3>
+          <div class="explain-controls">
+            <button class="lang-btn active" data-lang="ar" onclick="setExplainLang('ar')">🇪🇬 عربي</button>
+            <button class="lang-btn" data-lang="en" onclick="setExplainLang('en')">🇬🇧 English</button>
+            <button class="close-explain" onclick="closeExplanation()"><i class="fas fa-times"></i></button>
+          </div>
+        </div>
+        <div id="explain-text" class="ar"></div>
+      </div>
+    </div>
+
+    <button class="big-btn" onclick="startQuiz()"><i class="fas fa-play"></i> ابدأ المذاكرة</button>
+
+    <div class="card" id="progressCard">
+      <div class="card-title"><i class="fas fa-chart-line"></i> تقدمك</div>
+      <div class="progress-stats">
+        <div class="progress-ring">
+          <svg viewBox="0 0 70 70"><circle class="bg" cx="35" cy="35" r="28"/><circle class="fg" id="progressCircle" cx="35" cy="35" r="28" stroke-dashoffset="176"/></svg>
+          <div class="center-text" id="progressPercent">0<small>%</small></div>
+        </div>
+        <div class="stats-row" style="flex:1;margin:0;">
+          <div class="stat"><div class="num" id="statAttempted">0</div><div class="lbl">تم حله</div></div>
+          <div class="stat"><div class="num" id="statCorrect">0</div><div class="lbl">صح</div></div>
+          <div class="stat"><div class="num" id="statWrong">0</div><div class="lbl">غلط</div></div>
+        </div>
+      </div>
+      <div class="weak-link" id="weakLink" onclick="startWeakSectionQuiz()"><i class="fas fa-lightbulb"></i> أضعف نقطة: <span id="weakSectionName">-</span> (<span id="weakSectionRate">0%</span>)</div>
+      <div class="action-row-bottom">
+        <button class="big-btn warn" onclick="reviewMistakes()"><i class="fas fa-undo-alt"></i> راجع أخطائي</button>
+        <button class="big-btn secondary" onclick="resetProgress()"><i class="fas fa-trash-alt"></i> تصفير</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-quiz">
+    <div class="quiz-meta">
+      <span id="quiz-position"><i class="fas fa-question-circle"></i> 1 / 10</span>
+      <span id="timer-badge" class="hidden"><i class="fas fa-hourglass-half"></i> 30</span>
+      <span id="quiz-score"><i class="fas fa-check-circle" style="color:var(--success);"></i> 0 <i class="fas fa-times-circle" style="color:var(--danger);margin-right:6px;"></i> 0</span>
+    </div>
+    <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+
+    <div id="quiz-part-nav" class="quiz-part-nav hidden">
+      <button type="button" class="part-nav-btn" id="btn-prev-part"><i class="fas fa-chevron-right"></i> اللي قبله</button>
+      <select id="quiz-part-select" class="part-select"></select>
+      <button type="button" class="part-nav-btn" id="btn-next-part">اللي بعده <i class="fas fa-chevron-left"></i></button>
+    </div>
+
+    <div id="questions-grid-container">
+      <div class="grid-title">
+        <span><i class="fas fa-th"></i> انتقل مباشرة لأي سؤال:</span>
+        <span style="font-size:0.65rem; color:var(--muted);"><span style="color:var(--success);">صح</span> | <span style="color:var(--danger);">غلط</span></span>
+      </div>
+      <div class="q-grid-scroll" id="q-grid-buttons"></div>
+    </div>
+
+    <div class="card">
+      <div class="q-header">
+        <div class="q-tag" id="q-section-tag"><i class="fas fa-tag"></i> الجزء</div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button class="grid-toggle-btn" id="btn-toggle-trans" onclick="toggleQuizTranslation()"><i class="fas fa-language"></i> ترجمة</button>
+          <button class="grid-toggle-btn" id="btn-toggle-grid" onclick="toggleQuestionsGrid()"><i class="fas fa-th-large"></i> شبكة الأسئلة</button>
+        </div>
+      </div>
+      <div class="q-en" id="q-en"></div>
+      <div class="q-ar" id="q-ar"></div>
+      <div class="options" id="options"></div>
+      <div id="feedback" class="feedback-box hidden"></div>
+      <div class="nav-row">
+        <button class="big-btn secondary" id="btn-quit" onclick="quitQuiz()" style="flex:0 0 60px;"><i class="fas fa-sign-out-alt"></i></button>
+        <button class="big-btn secondary" id="btn-prev" onclick="previousQuestion()" disabled><i class="fas fa-arrow-right"></i></button>
+        <button class="big-btn" id="btn-next" onclick="nextQuestion()" disabled><i class="fas fa-arrow-left"></i> التالي</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-results">
+    <div class="card" style="text-align:center;">
+      <div class="card-title" style="border:none;text-align:center;padding:0;"><i class="fas fa-trophy" style="color:var(--accent);"></i> نتيجتك</div>
+      <div class="score-circle" id="score-circle" style="--pct:0;"><div class="pct" id="result-pct">0%</div><div class="lbl">النسبة</div></div>
+      <div class="stats-row">
+        <div class="stat"><div class="num" id="res-total">0</div><div class="lbl">إجمالي</div></div>
+        <div class="stat"><div class="num" id="res-correct" style="color:var(--success);">0</div><div class="lbl">صح</div></div>
+        <div class="stat"><div class="num" id="res-wrong" style="color:var(--danger);">0</div><div class="lbl">غلط</div></div>
+      </div>
+      <button class="big-btn" onclick="goHome()"><i class="fas fa-home"></i> الرئيسية</button>
+      <button class="big-btn warn hidden" id="btn-show-mistakes" onclick="showMistakesList()"><i class="fas fa-list-ul"></i> الأخطاء</button>
+    </div>
+    <div id="mistakes-list-wrap" class="card hidden">
+      <div class="card-title"><i class="fas fa-exclamation-triangle" style="color:var(--danger);"></i> أخطائك</div>
+      <div id="mistakes-list"></div>
+    </div>
+  </div>
+
+  <div id="speech-hint" class="speech-hint"><i class="fas fa-volume-up"></i> جارٍ النطق...</div>
+  <footer>Created by <span class="name">MR. YASSIN THARWAT</span></footer>
+</div>
+
+<div class="pdf-modal-backdrop" id="pdfModal" onclick="if(event.target===this)closePdfModal()">
+  <div class="pdf-modal">
+    <div class="pdf-modal-header">
+      <div class="pdf-modal-title"><i class="fas fa-file-pdf"></i> تحميل الأسئلة PDF</div>
+      <button class="pdf-modal-close" type="button" onclick="closePdfModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="pdf-modal-sub" id="pdfModalTargetInfo"></div>
+    <div class="pdf-opt-group">
+      <span class="pdf-opt-label">اختر نمط الملف:</span>
+      <div class="pdf-radio-list">
+        <label class="pdf-radio-item"><input type="radio" name="pdfAnswerMode" value="solved" checked /><span>بنك أسئلة محلول (بالإجابات الصح والشرح)</span></label>
+        <label class="pdf-radio-item"><input type="radio" name="pdfAnswerMode" value="exam_key" /><span>ورقة امتحان + مفتاح إجابة في نهاية الملف</span></label>
+        <label class="pdf-radio-item"><input type="radio" name="pdfAnswerMode" value="exam_only" /><span>ورقة امتحان فقط (بدون إجابات)</span></label>
+      </div>
+    </div>
+    <div class="pdf-opt-group">
+      <label class="pdf-check-row"><input type="checkbox" id="pdfIncludeArabic" checked /><span>تضمين الترجمة للأسئلة والاختيارات</span></label>
+    </div>
+    <div class="pdf-progress-wrap" id="pdfProgressWrap">
+      <div class="pdf-progress-text" id="pdfProgressText">جارٍ تجهيز ملف PDF...</div>
+      <div class="pdf-progress-track"><div class="pdf-progress-fill" id="pdfProgressFill"></div></div>
+    </div>
+    <div class="pdf-actions">
+      <button class="big-btn danger" id="btnDirectPdf" type="button" onclick="generateDirectPdf()"><i class="fas fa-download"></i> تحميل ملف PDF مباشر</button>
+      <button class="big-btn secondary" id="btnPrintPdf" type="button" onclick="printAsPdf()"><i class="fas fa-print"></i> حفظ / طباعة عبر المتصفح (نصي)</button>
+      <button class="big-btn warn hidden" id="btnCancelPdf" type="button" onclick="cancelPdfGeneration()"><i class="fas fa-stop-circle"></i> إلغاء التحميل</button>
+    </div>
+  </div>
+</div>
+<div id="print-area"></div>
+
+<script>
+var L_PFX=["A) ","B) ","C) ","D) "];
+var A_PFX=["أ) ","ب) ","ج) ","د) "];
+function M(en,ar,pairs,c,ex){
+  return{
+    en:en,
+    ar:ar||"",
+    _transDone:true,
+    options:pairs.map(function(p,i){
+      var pts=p.split("|");
+      return{
+        en:L_PFX[i]+(pts[0]||""),
+        ar:A_PFX[i]+(pts[1]||""),
+        correct:i===c
+      };
+    }),
+    explain_ar:ex||""
+  };
+}
+function T(en,ar,tr,ex){
+  return{
+    en:en,
+    ar:ar||"",
+    _transDone:true,
+    options:[
+      {en:"True",ar:"صواب",correct:!!tr},
+      {en:"False",ar:"خطأ",correct:!tr}
+    ],
+    explain_ar:ex||(tr?"صواب.":"خطأ.")
+  };
+}
+
+// بنك الأسئلة الكامل (163 سؤال): بنكين الميد (118 سؤال) + اسئلة مهمة علي اول محاضرتين Fluids & Electrolytes & Vital Signs (45 سؤال)
+const RAW_PARTS=[
+  // ========== المجموعة 1: بنكين الميد (السوائل والكهارل + العلامات الحيوية) ==========
+  {
+    lectureIdx:0, lectureShort:"بنكين الميد",
+    name:"السوائل والكهارل: الاختيار من متعدد (MCQ)",
+    nameEn:"1. Fluids & Electrolytes (MCQ)",
+    questions:[
+      M("What percentage of a typical adult's weight consists of fluid?","ما نسبة السوائل من وزن الشخص البالغ الطبيعي؟",["40%|40%","50%|50%","60%|60%","70%|70%"],2,"تُشكّل السوائل نحو 60% من وزن الجسم لدى الشخص البالغ الطبيعي."),
+      M("Which fluid compartment contains the largest amount of body fluid?","أي حيّز (حجرة) للسوائل يحتوي على أكبر كمية من سوائل الجسم؟",["Intravascular fluid|السائل داخل الأوعية الدموية","Interstitial fluid|السائل الخلالي","Intracellular fluid|السائل داخل الخلايا","Transcellular fluid|السائل عبر الخلايا"],2,"يُشكّل السائل داخل الخلايا (ICF) حوالي ثلثي إجمالي ماء الجسم."),
+      M("Which of the following is a function of body fluid?","أي مما يلي يُعد من وظائف سوائل الجسم؟",["Transporting nutrients to cells|نقل المغذيات إلى الخلايا","Maintaining acid-base balance|الحفاظ على التوازن الحمضي القاعدي","Assisting in heat regulation|المساعدة في تنظيم حرارة الجسم","All of the above|جميع ما سبق"],3,"تعمل سوائل الجسم على نقل المغذيات للخلايا، والحفاظ على التوازن الحمضي القاعدي، والمساعدة في تنظيم درجة حرارة الجسم."),
+      M("Intravascular fluid represents approximately what percentage of body fluid?","ما النسبة التقريبية التي يمثلها السائل داخل الأوعية الدموية من سوائل الجسم؟",["7%|7%","27%|27%","40%|40%","60%|60%"],0,"يمثل السائل داخل الأوعية الدموية (البلازما) نحو 7% من سوائل الجسم (حوالي 3 لترات)."),
+      M("Interstitial fluid is approximately how many liters in the adult?","كم لتراً يبلغ حجم السائل الخلالي تقريباً لدى البالغ؟",["3 liters|3 لترات","5 liters|5 لترات","8 liters|8 لترات","12 liters|12 لتراً"],2,"يُقدّر حجم السائل الخلالي بنحو 8 لترات لدى البالغ."),
+      M("What is the average daily oral fluid intake for an adult?","ما متوسط المدخول اليومي من السوائل عن طريق الفم لدى البالغ؟",["500–800 mL|500–800 مل","1,200–1,500 mL|1,200–1,500 مل","2,000–2,500 mL|2,000–2,500 مل","3,000–3,500 mL|3,000–3,500 مل"],1,"يبلغ متوسط السوائل المتناولة يومياً عن طريق الفم 1,200–1,500 مل (بينما يبلغ إجمالي السوائل الداخلة مع الطعام والأيض نحو 2,500 مل)."),
+      M("Which route accounts for the largest amount of daily fluid output?","أي مسار يُمثّل الكمية الأكبر من إخراج السوائل اليومي؟",["Urine|البول","Lungs|الرئتان","Skin|الجلد","Feces|البراز"],0,"يُعد البول المسار الرئيسي الذي يمثل النسبة الأكبر من فقدان السوائل اليومي."),
+      M("Which hormone regulates primarily fluid intake by the thirst mechanism?","أي هرمون ينظم بشكل أساسي مدخول السوائل عبر آلية العطش؟",["Aldosterone|الألدوستيرون","ADH|الهرمون المضاد لإدرار البول (ADH)","ANP|الببتيد الأذيني المدر للصوديوم (ANP)","Calcitonin|الكالسيتونين"],1,"يزيد الهرمون المضاد لإدرار البول (ADH) من إعادة امتصاص الماء في الكلى ويرتبط بتنظيم السوائل وآلية العطش."),
+      M("Which hormone increases sodium retention in the distal nephron?","أي هرمون يزيد من احتباس الصوديوم في الكليون (النفرون) البعيد؟",["ADH|الهرمون المضاد لإدرار البول (ADH)","Aldosterone|الألدوستيرون","ANP|الببتيد الأذيني المدر للصوديوم (ANP)","Parathormone|هرمون جارات الدرقية (الباراثورمون)"],1,"يعزز الألدوستيرون احتباس الصوديوم (وبالتالي الماء) في الأنبوب الكلوي البعيد."),
+      M("Which hormone promotes sodium excretion and inhibits the thirst mechanism?","أي هرمون يعزز إطراح (إخراج) الصوديوم ويثبط آلية العطش؟",["Aldosterone|الألدوستيرون","ADH|الهرمون المضاد لإدرار البول (ADH)","ANP|الببتيد الأذيني المدر للصوديوم (ANP)","Renin|الرينين"],2,"يعزز الببتيد الأذيني المدر للصوديوم (ANP) إطراح الصوديوم في البول ويثبط آلية العطش."),
+      M("Which of the following is a cation?","أي مما يلي يُعد كاتيوناً (أيوناً موجب الشحنة)؟",["Chloride|الكلوريد","Bicarbonate|البيكربونات","Sodium|الصوديوم","Phosphate|الفوسفات"],2,"الصوديوم (Na⁺) أيون موجب الشحنة (كاتيون)، بينما الكلوريد والبيكربونات والفوسفات أنيونات سالبة الشحنة."),
+      M("Which of the following is an anion?","أي مما يلي يُعد أنيوناً (أيوناً سالب الشحنة)؟",["Potassium|البوتاسيوم","Calcium|الكالسيوم","Magnesium|المغنيسيوم","Chloride|الكلوريد"],3,"الكلوريد (Cl⁻) أيون سالب الشحنة (أنيون)، بينما البوتاسيوم والكالسيوم والمغنيسيوم كاتيونات موجبة الشحنة."),
+      M("Which electrolyte is the most abundant cation in the extracellular fluid?","أي كهرل يُعد الكاتيون الأكثر وفرة في السائل خارج الخلايا؟",["Potassium|البوتاسيوم","Sodium|الصوديوم","Calcium|الكالسيوم","Magnesium|المغنيسيوم"],1,"الصوديوم هو الكاتيون الرئيسي والأكثر وفرة في السائل خارج الخلايا."),
+      M("Which electrolyte is the major cation in the intracellular fluid?","أي كهرل يُعد الكاتيون الرئيسي في السائل داخل الخلايا؟",["Sodium|الصوديوم","Potassium|البوتاسيوم","Calcium|الكالسيوم","Magnesium|المغنيسيوم"],1,"البوتاسيوم هو الكاتيون الرئيسي داخل الخلايا."),
+      M("What is the normal serum sodium range?","ما المعدل الطبيعي لمستوى الصوديوم في المصل؟",["3.5–5 mEq/L|3.5–5 ملي مكافئ/لتر","8.5–10.5 mg/dL|8.5–10.5 ملغ/ديسيلتر","135–145 mEq/L|135–145 ملي مكافئ/لتر","2.5–4.5 mg/dL|2.5–4.5 ملغ/ديسيلتر"],2,"المعدل الطبيعي لصوديوم المصل هو 135–145 ملي مكافئ/لتر (mEq/L)."),
+      M("What is the normal serum potassium range?","ما المعدل الطبيعي لمستوى البوتاسيوم في المصل؟",["1.3–2.1 mEq/L|1.3–2.1 ملي مكافئ/لتر","3.5–5 mEq/L|3.5–5 ملي مكافئ/لتر","8.5–10.5 mg/dL|8.5–10.5 ملغ/ديسيلتر","135–145 mEq/L|135–145 ملي مكافئ/لتر"],1,"المعدل الطبيعي لبوتاسيوم المصل هو 3.5–5 ملي مكافئ/لتر (mEq/L)."),
+      M("Which electrolyte is essential for blood clotting and enzyme activation?","أي كهرل يُعد ضرورياً لتخثر الدم وتنشيط الإنزيمات؟",["Sodium|الصوديوم","Potassium|البوتاسيوم","Calcium|الكالسيوم","Phosphorus|الفوسفور"],2,"الكالسيوم ضروري لتخثر الدم، وتنشيط الإنزيمات، وانقباض العضلات، ونقل السيال العصبي."),
+      M("Which electrolyte is the major anion in the intracellular fluid?","أي كهرل يُعد الأنيون الرئيسي في السائل داخل الخلايا؟",["Chloride|الكلوريد","Bicarbonate|البيكربونات","Phosphate|الفوسفات","Sulfate|الكبريتات"],2,"الفوسفات هو الأنيون الرئيسي داخل الخلايا."),
+      M("What is the normal serum magnesium range?","ما المعدل الطبيعي لمستوى المغنيسيوم في المصل؟",["1.3–2.1 mEq/L|1.3–2.1 ملي مكافئ/لتر","2.5–4.5 mg/dL|2.5–4.5 ملغ/ديسيلتر","3.5–5 mEq/L|3.5–5 ملي مكافئ/لتر","8.5–10.5 mg/dL|8.5–10.5 ملغ/ديسيلتر"],0,"المعدل الطبيعي لمغنيسيوم المصل هو 1.3–2.1 ملي مكافئ/لتر (mEq/L)."),
+      M("Which hormone promotes calcium retention and phosphate excretion?","أي هرمون يعزز احتباس الكالسيوم وإطراح الفوسفات؟",["Calcitonin|الكالسيتونين","Parathormone|هرمون جارات الدرقية (الباراثورمون)","Aldosterone|الألدوستيرون","ADH|الهرمون المضاد لإدرار البول (ADH)"],1,"يرفع هرمون جارات الدرقية (الباراثورمون) مستوى الكالسيوم في الدم عبر تعزيز احتباسه وإطراح الفوسفات."),
+      M("Which hormone promotes calcium excretion and phosphate excretion?","أي هرمون يعزز إطراح كلٍ من الكالسيوم والفوسفات؟",["Parathormone|هرمون جارات الدرقية (الباراثورمون)","Calcitonin|الكالسيتونين","Aldosterone|الألدوستيرون","ANP|الببتيد الأذيني المدر للصوديوم (ANP)"],1,"يعزز الكالسيتونين إطراح الكالسيوم والفوسفات عبر الكلى لخفض مستوى الكالسيوم في الدم."),
+      M("Which of the following is a risk factor for fluid volume deficit?","أي مما يلي يُعد من عوامل الخطر لنقص حجم السوائل؟",["Overuse of diuretics|الإفراط في استخدام مدرات البول","Inability to swallow|عدم القدرة على البلع","Increased vomiting and fever|زيادة القيء والحمى","All of the above|جميع ما سبق"],3,"يؤدي الإفراط في مدرات البول، وصعوبة البلع، والقيء والحمى إلى زيادة فقدان السوائل أو نقص مدخولها مما يسبب نقص حجم السوائل."),
+      M("Which of the following is an objective finding in fluid volume deficit?","أي مما يلي يُعد علامة موضوعية (سريرية) في نقص حجم السوائل؟",["Bounding pulse|نبض قافز (ممتلئ وقوي)","Crackles in the lungs|خراخر في الرئتين","Oliguria with high specific gravity|شح (قلة) البول مع ارتفاع الكثافة النوعية","Engorged neck veins|احتقان (تمدد) أوردة الرقبة"],2,"يسبب نقص حجم السوائل قلة البول وتركيزه (ارتفاع الكثافة النوعية)، بينما النبض القافز والخراخر واحتقان أوردة الرقبة من علامات زيادة حجم السوائل."),
+      M("Which of the following is a subjective finding in fluid volume excess?","أي مما يلي يُعد عرضاً ذاتياً (يشعر به المريض) في زيادة حجم السوائل؟",["Thirst|العطش","Dizziness|الدوخة","Dyspnea|ضيق التنفس (الزلة التنفسية)","Abdominal cramps|مغص (تقلصات) البطن"],2,"ضيق التنفس (Dyspnea) من الأعراض الذاتية الشائعة في زيادة حجم السوائل نتيجة احتقان الرئتين."),
+      M("Which of the following is a sign of fluid volume excess?","أي مما يلي يُعد علامة على زيادة حجم السوائل؟",["Sunken eyes|غؤور العينين","Decreased skin turgor|انخفاض مرونة (امتلاء) الجلد","Pitting edema|وذمة منطبعة (تترك أثراً بالضغط)","Furrowed tongue|لسان متشقق"],2,"الوذمة المنطبعة علامة مميزة لاحتباس وزيادة السوائل، بينما غؤور العينين وانخفاض مرونة الجلد وتشقق اللسان من علامات الجفاف ونقص السوائل."),
+      M("Which laboratory finding is expected in fluid volume deficit?","أي نتيجة مخبرية يُتوقع ظهورها في نقص حجم السوائل؟",["Decreased hematocrit|انخفاض الهيماتوكريت (مكداس الدم)","Increased BUN|ارتفاع نيتروجين يوريا الدم (BUN)","Decreased specific gravity of urine|انخفاض الكثافة النوعية للبول","Decreased BUN|انخفاض نيتروجين يوريا الدم (BUN)"],1,"يؤدي تركز الدم في نقص حجم السوائل إلى ارتفاع نيتروجين يوريا الدم (BUN) والهيماتوكريت وارتفاع الكثافة النوعية للبول."),
+      M("Chvostek's sign and Trousseau's sign are associated with:","ترتبط علامة شوفوستيك وعلامة تروسو بـ:",["Hypokalemia|نقص بوتاسيوم الدم","Hyperkalemia|فرط بوتاسيوم الدم","Hypocalcemia|نقص كالسيوم الدم","Hypercalcemia|فرط كالسيوم الدم"],2,"تُعد علامتا شوفوستيك وتروسو من العلامات السريرية المميزة لتهيج الأعصاب العضلي في نقص كالسيوم الدم (Hypocalcemia)."),
+      M("Peaked T waves on ECG are associated with:","ترتبط موجات T المؤنفة (المدببة المرتفعة) في تخطيط كهربائية القلب بـ:",["Hypokalemia|نقص بوتاسيوم الدم","Hyperkalemia|فرط بوتاسيوم الدم","Hypocalcemia|نقص كالسيوم الدم","Hypercalcemia|فرط كالسيوم الدم"],1,"يُظهر فرط بوتاسيوم الدم (Hyperkalemia) موجات T مؤنفة ومرتفعة على تخطيط كهربائية القلب (ECG)."),
+      M("Flat or inverted T waves and depressed ST segment are associated with:","ترتبط موجات T المسطحة أو المقلوبة وانخفاض قطعة ST في تخطيط القلب بـ:",["Hypokalemia|نقص بوتاسيوم الدم","Hyperkalemia|فرط بوتاسيوم الدم","Hypercalcemia|فرط كالسيوم الدم","Hyponatremia|نقص صوديوم الدم"],0,"يُسبب نقص بوتاسيوم الدم (Hypokalemia) تسطح أو انقلاب موجة T وانخفاض قطعة ST."),
+      M("Which of the following is a clinical manifestation of hypercalcemia?","أي مما يلي يُعد مظهراً سريرياً لفرط كالسيوم الدم؟",["Tetany|التكزز (التشنج التكززي)","Carpopedal spasm|التشنج الرسغي القدمي","Pathologic fracture|كسر مرضي","Convulsions|اختلاجات (تشنجات)"],2,"تُعد الكسور المرضية من مظاهر فرط كالسيوم الدم (بسبب ارتشاف الكالسيوم من العظام)، بينما التكزز والتشنج الرسغي القدمي والاختلاجات من علامات نقص الكالسيوم.")
+    ]
+  },
+  {
+    lectureIdx:0, lectureShort:"بنكين الميد",
+    name:"السوائل والكهارل: الصواب والخطأ (T/F)",
+    nameEn:"2. Fluids & Electrolytes (True / False)",
+    questions:[
+      T("Approximately 60% of a typical adult's weight consists of fluid.","يتكون حوالي 60% من وزن البالغ الطبيعي من سوائل.",1,"صواب."),
+      T("Intracellular fluid (ICF) constitutes about two-thirds of total body water.","يشكل السائل داخل الخلايا (ICF) حوالي ثلثي إجمالي ماء الجسم.",1,"صواب."),
+      T("Extracellular fluid (ECF) is lost from the body more rapidly than intracellular fluid.","يُفقد السائل خارج الخلايا (ECF) من الجسم بسرعة أكبر من السائل داخل الخلايا.",1,"صواب."),
+      T("Intravascular fluid is approximately 3 liters in the adult.","يبلغ حجم السائل داخل الأوعية الدموية نحو 3 لترات لدى البالغ.",1,"صواب."),
+      T("Interstitial fluid surrounds the blood vessels and includes lymph and cerebrospinal fluid.","يحيط السائل الخلالي بالأوعية الدموية ويشمل اللمف والسائل الدماغي الشوكي.",1,"صواب."),
+      T("The average adult needs about 2,500 mL of fluid per day.","يحتاج البالغ المتوسط إلى حوالي 2,500 مل من السوائل يومياً.",1,"صواب."),
+      T("Insensible fluid loss occurs through the skin and lungs.","يحدث فقدان السوائل غير المحسوس عبر الجلد والرئتين.",1,"صواب."),
+      T("The kidneys regulate fluid output primarily through urine formation.","تنظم الكلى إخراج السوائل بشكل أساسي من خلال تكوين البول.",1,"صواب."),
+      T("Antidiuretic hormone (ADH) increases water reabsorption in the collecting duct.","يزيد الهرمون المضاد لإدرار البول (ADH) من إعادة امتصاص الماء في القناة الجامعة.",1,"صواب."),
+      T("Aldosterone promotes sodium retention in the distal nephron.","يعزز الألدوستيرون احتباس الصوديوم في الكليون (النفرون) البعيد.",1,"صواب."),
+      T("Atrial natriuretic peptide (ANP) promotes sodium retention and stimulates thirst.","يعزز الببتيد الأذيني المدر للصوديوم (ANP) احتباس الصوديوم ويحفز العطش.",0,"خطأ: يعزز الببتيد الأذيني المدر للصوديوم (ANP) إطراح الصوديوم ويثبط آلية العطش."),
+      T("Parathormone is important for calcium and phosphorus balance.","يُعد هرمون جارات الدرقية (الباراثورمون) مهماً لتوازن الكالسيوم والفوسفور.",1,"صواب."),
+      T("Only about 200 mL of water is excreted daily in fecal material.","يُطرح حوالي 200 مل فقط من الماء يومياً في البراز.",1,"صواب."),
+      T("Sodium is the major cation in the intracellular fluid.","الصوديوم هو الكاتيون الرئيسي في السائل داخل الخلايا.",0,"خطأ: الصوديوم هو الكاتيون الرئيسي في السائل خارج الخلايا، أما البوتاسيوم فهو الرئيسي داخل الخلايا."),
+      T("Potassium is the major cation in the extracellular fluid.","البوتاسيوم هو الكاتيون الرئيسي في السائل خارج الخلايا.",0,"خطأ: البوتاسيوم هو الكاتيون الرئيسي في السائل داخل الخلايا."),
+      T("The normal serum sodium range is 135–145 mEq/L.","المعدل الطبيعي للصوديوم في المصل هو 135–145 ملي مكافئ/لتر.",1,"صواب."),
+      T("The normal serum potassium range is 3.5–5 mEq/L.","المعدل الطبيعي للبوتاسيوم في المصل هو 3.5–5 ملي مكافئ/لتر.",1,"صواب."),
+      T("Calcium and phosphorus have a direct relationship in the body.","توجد علاقة طردية مباشرة بين الكالسيوم والفوسفور في الجسم.",0,"خطأ: العلاقة بين الكالسيوم والفوسفور في الدم علاقة عكسية (Inverse relationship)."),
+      T("More than 99% of calcium is combined with phosphorus and concentrated in the skeletal system.","يتحد أكثر من 99% من الكالسيوم مع الفوسفور ويتركز في الجهاز الهيكلي (العظمي).",1,"صواب."),
+      T("Magnesium is the second most abundant cation in the intracellular fluid.","المغنيسيوم هو ثاني أكثر الكاتيونات وفرة في السائل داخل الخلايا.",1,"صواب."),
+      T("The normal serum calcium range is 8.5–10.5 mg/dL.","المعدل الطبيعي للكالسيوم في المصل هو 8.5–10.5 ملغ/ديسيلتر.",1,"صواب."),
+      T("Phosphorus is the major anion in the extracellular fluid.","الفوسفور هو الأنيون الرئيسي في السائل خارج الخلايا.",0,"خطأ: الفوسفور (على هيئة فوسفات) هو الأنيون الرئيسي في السائل داخل الخلايا."),
+      T("The kidneys are responsible for approximately 90% of phosphorus excretion.","تُعد الكلى مسؤولة عن إطراح نحو 90% من الفوسفور.",1,"صواب."),
+      T("Fluid volume deficit can be caused by excessive output such as vomiting and prolonged diarrhea.","يمكن أن ينتج نقص حجم السوائل عن الإخراج المفرط للسوائل مثل القيء والإسهال المطول.",1,"صواب."),
+      T("Oliguria and high specific gravity of urine are objective findings in fluid volume deficit.","يُعد شح البول وارتفاع الكثافة النوعية للبول من العلامات الموضوعية في نقص حجم السوائل.",1,"صواب."),
+      T("Fluid volume excess is most commonly caused by an increase in sodium.","تحدث زيادة حجم السوائل في الغالب بسبب زيادة احتباس الصوديوم.",1,"صواب."),
+      T("A sudden weight gain of 5 lb is a sign of fluid volume excess.","تُعد الزيادة المفاجئة في الوزن بمقدار 5 أرطال (نحو 2.3 كجم) علامة على زيادة حجم السوائل.",1,"صواب."),
+      T("Crackles in the lungs and bounding pulse are signs of fluid volume deficit.","تُعد الخراخر الرئوية والنبض القافز من علامات نقص حجم السوائل.",0,"خطأ: الخراخر الرئوية والنبض القافز من علامات زيادة حجم السوائل (Fluid volume excess)."),
+      T("Hyponatremia is a sodium level less than 135 mEq/L.","نقص صوديوم الدم هو انخفاض مستوى الصوديوم في المصل إلى أقل من 135 ملي مكافئ/لتر.",1,"صواب."),
+      T("Hyperkalemia is a serum potassium level greater than 5.0 mEq/L.","فرط بوتاسيوم الدم هو ارتفاع مستوى البوتاسيوم في المصل إلى أكثر من 5.0 ملي مكافئ/لتر.",1,"صواب.")
+    ]
+  },
+  {
+    lectureIdx:0, lectureShort:"بنكين الميد",
+    name:"العلامات الحيوية: الاختيار من متعدد (MCQ)",
+    nameEn:"3. Vital Signs (MCQ)",
+    questions:[
+      M("Which of the following is considered the fifth vital sign?","أي مما يلي يُعد العلامة الحيوية الخامسة؟",["Temperature|درجة الحرارة","Pain|الألم","Pulse|النبض","Respiration|التنفس"],1,"يُعد الألم (Pain) العلامة الحيوية الخامسة التي يجب تقييمها إلى جانب العلامات الحيوية الأربع التقليدية."),
+      M("Core body temperature remains relatively constant at:","تبقى درجة حرارة الجسم الأساسية (الداخلية) ثابتة نسبياً عند:",["35°C|35° مئوية","36°C|36° مئوية","37°C|37° مئوية","38°C|38° مئوية"],2,"تبقى درجة الحرارة الداخلية الأساسية للجسم ثابتة نسبياً عند 37° مئوية."),
+      M("Which of the following is a method of heat loss from the body?","أي مما يلي يُعد من طرق فقدان الحرارة من الجسم؟",["Conduction|التوصيل","Convection|الحمل الحراري","Evaporation|التبخر","All of the above|جميع ما سبق"],3,"يفقد الجسم الحرارة عبر التوصيل والحمل الحراري والتبخر (بالإضافة إلى الإشعاع)."),
+      M("Which of the following increases heat production in the body?","أي مما يلي يزيد من إنتاج الحرارة في الجسم؟",["Decreased metabolic rate|انخفاض معدل الأيض","Muscle activity|النشاط العضلي","Decreased thyroxin output|انخفاض إفراز هرمون الثيروكسين","Sleep|النوم"],1,"يزيد النشاط العضلي (مثل التمرين الرياضي والارتعاش) من إنتاج الحرارة في الجسم."),
+      M("Which of the following is a factor affecting body temperature?","أي مما يلي يُعد من العوامل المؤثرة في درجة حرارة الجسم؟",["Age|العمر","Diurnal variations|التغيرات اليومية (النهارية الليلية)","Exercise|التمرين الرياضي","All of the above|جميع ما سبق"],3,"تؤثر كل من المرحلة العمرية والتغيرات اليومية والنشاط البدني في درجة حرارة الجسم."),
+      M("When measuring oral temperature, which of the following is a contraindication?","أي مما يلي يُعد مانعاً لقياس درجة الحرارة عن طريق الفم؟",["A child under 6 years|طفل دون سن 6 سنوات","An unconscious patient|مريض فاقد للوعي","A patient receiving oxygen > 6 L/min|مريض يتلقى الأكسجين بمعدل يزيد عن 6 لترات/دقيقة","All of the above|جميع ما سبق"],3,"يُمنع قياس الحرارة الفموية للأطفال دون 6 سنوات، ولفاقدي الوعي، ولمن يتلقون أكسجين بمعدل > 6 لترات/دقيقة."),
+      M("Which of the following is an indication for taking an axillary temperature?","أي مما يلي يُعد من دواعي قياس درجة الحرارة من الإبط؟",["A mouth-breathing patient|مريض يتنفس عن طريق الفم","A patient with oral inflammation or oral surgery|مريض يعاني من التهاب أو جراحة في الفم","A patient for whom oral and rectal routes are contraindicated|مريض يُمنع له القياس الفموي والشرجي","All of the above|جميع ما سبق"],3,"يُناسب القياس الإبطي مرضى التنفس الفموي أو التهابات وجراحات الفم أو عند تعذر القياس الفموي والشرجي."),
+      M("Which of the following is an indication for taking a rectal temperature?","أي مما يلي يُعد من دواعي قياس درجة الحرارة عن طريق المستقيم؟",["Infants and young children|الرضع والأطفال الصغار","Unconscious patients|المرضى فاقدو الوعي","When greater accuracy is desired|عند الحاجة إلى دقة أكبر","All of the above|جميع ما سبق"],3,"يُستخدم القياس المستقيمي (الشرجي) لفاقدي الوعي والأطفال الصغار وعند الحاجة لدقة أكبر (مع مراعاة موانعه)."),
+      M("Which of the following is an advantage of the aural (tympanic) temperature route?","أي مما يلي يُعد من مزايا قياس درجة الحرارة عن طريق الأذن (غشاء الطبل)؟",["Instantaneous results|نتائج فورية","Easy to use|سهولة الاستخدام","Comfortable for the patient|مريح للمريض","All of the above|جميع ما سبق"],3,"يمتاز قياس الحرارة الطبلي بسرعة ظهور النتائج وسهولة الاستخدام والراحة للمريض."),
+      M("Which of the following is a clinical sign of fever?","أي مما يلي يُعد علامة سريرية للحمى (ارتفاع درجة الحرارة)؟",["Increased heart rate|زيادة معدل ضربات القلب","Shivering|القشعريرة (الارتعاش)","Increased respiratory rate|زيادة معدل التنفس","All of the above|جميع ما سبق"],3,"تُسبب الحمى تسارع ضربات القلب، وزيادة معدل التنفس، والقشعريرة."),
+      M("Which of the following is a nursing intervention for a patient with hyperthermia?","أي مما يلي يُعد تدخلاً تمريضياً لمريض يعاني من فرط الحرارة؟",["Remove excess blankets|إزالة الأغطية الزائدة","Administer antipyretics as ordered|إعطاء خافضات الحرارة حسب الوصفة الطبية","Measure intake and output|قياس السوائل الداخلة والخارجة","All of the above|جميع ما سبق"],3,"تشمل التدخلات التمريضية إزالة الأغطية الزائدة، وإعطاء خافضات الحرارة الموصوفة، ومراقبة توازن السوائل الداخلة والخارجة."),
+      M("Which of the following groups is at risk for hypothermia?","أي من الفئات التالية أكثر عرضة لخطر انخفاض حرارة الجسم؟",["Elderly people|كبار السن","Children and infants|الأطفال والرضع","Alcoholics|المصابون بإدمان الكحول","All of the above|جميع ما سبق"],3,"يُعد كبار السن والرضع والأطفال والمصابون بإدمان الكحول من الفئات الأكثر عرضة لانخفاض حرارة الجسم."),
+      M("Which of the following is a clinical sign of hypothermia?","أي مما يلي يُعد علامة سريرية لانخفاض حرارة الجسم؟",["Increased heart rate|زيادة معدل ضربات القلب","Hypertension|ارتفاع ضغط الدم","Decreased body temperature, pulse, and respiration|انخفاض درجة حرارة الجسم ومعدل النبض والتنفس","Increased urinary output|زيادة إدرار البول"],2,"يؤدي انخفاض حرارة الجسم إلى تباطؤ العمليات الحيوية وانخفاض الحرارة ومعدل النبض والتنفس."),
+      M("Pulse is defined as:","يُعرَّف النبض بأنه:",["The wave of blood within an artery created by contraction of the left ventricle|موجة الدم داخل الشريان الناتجة عن انقباض البطين الأيسر","Contraction of the right atrium|انقباض الأذين الأيمن","Blood flow in the veins|تدفق الدم في الأوردة","Contraction of the right ventricle|انقباض البطين الأيمن"],0,"النبض هو موجة الدم المحسوسة داخل الشريان والناتجة عن انقباض البطين الأيسر للقلب."),
+      M("Which of the following affects heart rate?","أي مما يلي يؤثر في معدل ضربات القلب؟",["Age|العمر","Gender|الجنس","Emotional states|الحالات الانفعالية (العاطفية)","All of the above|جميع ما سبق"],3,"يتأثر معدل ضربات القلب بالعمر والجنس والحالة الانفعالية وعوامل أخرى كالنشاط والحرارة."),
+      M("Which pulse site is used for infants and when the radial pulse is inaccessible?","أي موضع للنبض يُستخدم للرضع وعند تعذر الوصول إلى النبض الكعبري؟",["Temporal|الصدغي","Carotid|السباتي","Radial|الكعبري","Popliteal|المأبضي (خلف الركبة)"],0,"يُستخدم النبض الصدغي (Temporal) عند الرضع وعندما يتعذر جس النبض الكعبري."),
+      M("Which pulse site is used to assess circulation to the feet?","أي موضع للنبض يُستخدم لتقييم التروية الدموية للقدمين؟",["Dorsalis pedis|شريان ظهر القدم (Dorsalis pedis)","Femoral|الفخذي","Popliteal|المأبضي","Brachial|العضدي"],0,"يُستخدم نبض شريان ظهر القدم (Dorsalis pedis) لتقييم التروية الدموية للقدمين."),
+      M("Which of the following is a characteristic of pulse that should be assessed?","أي مما يلي يُعد من خصائص النبض التي يجب تقييمها؟",["Rate|المعدل","Rhythm|الإيقاع (الانتظام)","Volume|الحجم (القوة)","All of the above|جميع ما سبق"],3,"عند تقييم النبض يجب فحص المعدل والإيقاع (الانتظام) والحجم (قوة النبض)."),
+      M("The normal pulse rate for an adult is:","المعدل الطبيعي للنبض لدى البالغين هو:",["40–60|40–60","60–100|60–100","100–120|100–120","120–140|120–140"],1,"يتراوح معدل النبض الطبيعي للبالغين بين 60 و100 نبضة في الدقيقة."),
+      M("Respiration is defined as:","يُعرَّف التنفس بأنه:",["Transport of oxygen from the atmosphere to body cells|نقل الأكسجين من الغلاف الجوي إلى خلايا الجسم","Transport of carbon dioxide from cells to the atmosphere|نقل ثاني أكسيد الكربون من الخلايا إلى الغلاف الجوي","The act of breathing and gas exchange|عملية التنفس وتبادل الغازات","All of the above|جميع ما سبق"],3,"يشمل التنفس عملية الشهيق والزفير وتبادل ونقل الأكسجين وثاني أكسيد الكربون بين الجو وخلايا الجسم."),
+      M("Which of the following is a major physiological pulmonary function?","أي مما يلي يُعد من الوظائف الفسيولوجية الرئوية الرئيسية؟",["Ventilation|التهوية","Diffusion|الانتشار","Transport|النقل","All of the above|جميع ما سبق"],3,"تشمل الوظائف الفسيولوجية الرئوية الرئيسية التهوية (Ventilation) والانتشار (Diffusion) ونقل الغازات (Transport)."),
+      M("Which of the following is a factor affecting respiratory rate?","أي مما يلي يُعد من العوامل المؤثرة في معدل التنفس؟",["Age|العمر","Physical activity|النشاط البدني","Fever|الحمى","All of the above|جميع ما سبق"],3,"يتأثر معدل التنفس بالعمر والنشاط البدني والحمى وغيرها من العوامل الفسيولوجية والمرضية."),
+      M("Which of the following is defined as the ability to breathe comfortably only in an upright position?","أي مما يلي يُعرَّف بالقدرة على التنفس براحة في الوضع المنتصب (الجالس) فقط؟",["Apnea|انقطاع النفس","Orthopnea|ضيق النفس الاضطجاعي (Orthopnea)","Hyperventilation|فرط التهوية","Hypoventilation|نقص التهوية"],1,"ضيق النفس الاضطجاعي (Orthopnea) يعني أن المريض يضيق نفسه عند الاستلقاء ولا يتنفس براحة إلا في وضع الجلوس أو الانتصاب."),
+      M("Which of the following is defined as an increased rate and depth of breathing over a prolonged period of time?","أي مما يلي يُعرَّف بزيادة معدل وعمق التنفس لفترة زمنية ممتدة؟",["Cheyne-Stokes respiration|تنفس شاين-ستوكس","Kussmaul's respiration|تنفس كوسماول","Hyperventilation|فرط التهوية","Dyspnea|ضيق التنفس (الزلة التنفسية)"],1,"يتميز تنفس كوسماول (Kussmaul's respiration) بزيادة سرعة وعمق التنفس بشكل مستمر لفترة ممتدة (كما في الحماض الكيتوني السكري)."),
+      M("Blood pressure is defined as:","يُعرَّف ضغط الدم بأنه:",["The measurement of pressure pulsations exerted against blood vessel walls during systole and diastole|قياس نبضات الضغط الواقعة على جدران الأوعية الدموية أثناء الانقباض والانبساط","The measurement of heartbeats|قياس نبضات القلب","The measurement of blood volume|قياس حجم الدم","The measurement of vascular resistance|قياس مقاومة الأوعية الدموية"],0,"ضغط الدم هو مقياس لقوة الضغط التي يبذلها الدم على جدران الأوعية الدموية أثناء الانقباض والانبساط."),
+      M("Which of the following is one of the four hemodynamic regulators for blood pressure control?","أي مما يلي يُعد أحد المنظمات الهيموديناميكية (الديناميكية الدموية) الأربعة للتحكم في ضغط الدم؟",["Blood volume|حجم الدم","Cardiac output|النتاج القلبي","Peripheral vascular resistance|المقاومة الوعائية الطرفية","All of the above|جميع ما سبق"],3,"تشمل المنظمات الهيموديناميكية الأربعة: حجم الدم، والنتاج القلبي، والمقاومة الوعائية الطرفية، ولزوجة الدم."),
+      M("Cardiac output is defined as:","يُعرَّف النتاج القلبي بأنه:",["The volume of blood pumped by the heart in 1 minute|حجم الدم الذي يضخه القلب في دقيقة واحدة","The volume of blood pumped per ventricular contraction|حجم الدم المضخوخ في كل انقباض بطيني","The volume of blood in the circulatory system|حجم الدم في الجهاز الدوري","The thickness of the blood|لزوجة الدم"],0,"النتاج القلبي (Cardiac output) هو حجم الدم الذي يضخه القلب خلال دقيقة واحدة."),
+      M("Which of the following is a common error in assessing blood pressure?","أي مما يلي يُعد خطأً شائعاً عند قياس ضغط الدم؟",["Bladder cuff too narrow or too wide|كون كفة جهاز الضغط ضيقة جداً أو واسعة جداً","Arm unsupported|عدم إسناد (دعم) الذراع","Deflating the cuff too quickly or too slowly|تفريغ الهواء من الكفة بسرعة زائدة أو ببطء شديد","All of the above|جميع ما سبق"],3,"استخدام كفة بمقاس غير مناسب، وعدم دعم الذراع بمستوى القلب، وسرعة التفريغ غير الصحيحة كلها أخطاء شائعة تؤثر في دقة قياس ضغط الدم."),
+      M("Hypertension is determined by:","يُشخَّص (يُحدَّد) فرط ضغط الدم من خلال:",["A sustained systolic reading of 140 mmHg or greater|قراءة انقباضية مستمرة 140 ملم زئبق أو أكثر","A sustained diastolic reading of 90 mmHg or greater|قراءة انبساطية مستمرة 90 ملم زئبق أو أكثر","Both A and B|كلاهما (A و B)","A systolic reading less than 95 mmHg|قراءة انقباضية أقل من 95 ملم زئبق"],2,"يُحدد ارتفاع ضغط الدم بقراءة انقباضية مستمرة ≥ 140 ملم زئبق أو قراءة انبساطية مستمرة ≥ 90 ملم زئبق."),
+      M("Orthostatic hypotension refers to a sudden drop in systolic pressure of:","يشير هبوط ضغط الدم الانتصابي إلى انخفاض مفاجئ في الضغط الانقباضي بمقدار:",["10 mmHg|10 ملم زئبق","15 mmHg|15 ملم زئبق","25 mmHg|25 ملم زئبق","30 mmHg|30 ملم زئبق"],2,"وفقاً للمنهج: يُعرف هبوط ضغط الدم الانتصابي بانخفاض مفاجئ بمقدار 25 ملم زئبق في الضغط الانقباضي و10 ملم زئبق في الانبساطي عند تغيير الوضعية.")
+    ]
+  },
+  {
+    lectureIdx:0, lectureShort:"بنكين الميد",
+    name:"العلامات الحيوية: الصواب والخطأ (T/F)",
+    nameEn:"4. Vital Signs (True / False)",
+    questions:[
+      T("Body temperature, pulse, respiration, and blood pressure are the four traditional vital signs.","تُعد درجة حرارة الجسم والنبض والتنفس وضغط الدم العلامات الحيوية الأربع التقليدية.",1,"صواب."),
+      T("Pain is considered the fifth vital sign that should be assessed along with the other vital signs.","يُعد الألم العلامة الحيوية الخامسة التي يجب تقييمها مع العلامات الحيوية الأخرى.",1,"صواب."),
+      T("Body temperature is measured in heat units called degrees.","تُقاس درجة حرارة الجسم بوحدات حرارية تُسمى الدرجات.",1,"صواب."),
+      T("Core temperature remains relatively constant at 37°C.","تبقى درجة الحرارة الأساسية ثابتة نسبياً عند 37° مئوية.",1,"صواب."),
+      T("Body temperature increases with advancing age.","تزداد درجة حرارة الجسم مع التقدم في العمر.",0,"خطأ: تنخفض درجة حرارة الجسم قليلاً مع التقدم في العمر."),
+      T("Progesterone secretion at the time of ovulation rises body temperature by about 0.3–0.6°C.","يرفع إفراز هرمون البروجسترون وقت الإباضة (التبويض) درجة حرارة الجسم بنحو 0.3–0.6° مئوية.",1,"صواب."),
+      T("The rectal route is routinely used for measuring temperature in newborns.","يُستخدم المسار المستقيمي (الشرجي) بشكل روتيني لقياس درجة الحرارة عند حديثي الولادة.",0,"خطأ: لا يُستخدم القياس الشرجي روتينياً لحديثي الولادة لتفادي خطر انثقاب المستقيم، ويُفضّل القياس الإبطي."),
+      T("Oral temperature measurement is contraindicated for a patient receiving oxygen at more than 6 L/min.","يُمنع قياس درجة الحرارة عن طريق الفم لمريض يتلقى الأكسجين بمعدل يزيد عن 6 لترات/دقيقة.",1,"صواب."),
+      T("Forehead temperature measurement is appropriate because the temporal artery lies approximately 2 mm below the skin surface.","يُعد قياس درجة الحرارة من الجبهة مناسباً لأن الشريان الصدغي يقع على عمق نحو 2 ملم تحت سطح الجلد.",1,"صواب."),
+      T("Pulse rate increases with advancing age.","يزداد معدل النبض مع التقدم في العمر.",0,"خطأ: يتناقص معدل النبض الطبيعي تدريجياً مع التقدم في العمر (نبض الرضع والأطفال أسرع من البالغين)."),
+      T("The normal pulse rate for an adult is 60–100 beats per minute.","معدل النبض الطبيعي للبالغ هو 60–100 نبضة في الدقيقة.",1,"صواب."),
+      T("A pulse rate of less than 60 beats per minute is called tachycardia.","معدل النبض الأقل من 60 نبضة في الدقيقة يُسمى تسرع القلب (Tachycardia).",0,"خطأ: معدل النبض الأقل من 60 نبضة/دقيقة يُسمى بطء القلب (Bradycardia)."),
+      T("The carotid pulse is used during shock or cardiac arrest when other peripheral pulses are too weak to palpate.","يُستخدم النبض السباتي أثناء الصدمة أو السكتة القلبية عندما تكون النبضات الطرفية الأخرى أضعف من أن تُجس.",1,"صواب."),
+      T("The radial pulse is used in adults to assess the character of the peripheral pulse.","يُستخدم النبض الكعبري عند البالغين لتقييم خصائص النبض الطرفي.",1,"صواب."),
+      T("The apical pulse is measured with a stethoscope at the left midclavicular line at the fourth to fifth intercostal space.","يُقاس النبض القمي بالسماعة الطبية عند خط منتصف الترقوة الأيسر في الحيز الوربي الرابع إلى الخامس.",1,"صواب."),
+      T("The normal respiratory rate for a healthy adult ranges from 12 to 20 respirations per minute.","يتراوح معدل التنفس الطبيعي للبالغ السليم بين 12 و20 نفساً في الدقيقة.",1,"صواب."),
+      T("A respiratory rate of less than 12 breaths per minute is called tachypnea.","معدل التنفس الأقل من 12 نفساً في الدقيقة يُسمى تسرع التنفس (Tachypnea).",0,"خطأ: معدل التنفس الأقل من 12 نفساً/دقيقة يُسمى بطء التنفس (Bradypnea)."),
+      T("Kussmaul's respiration is an increased rate and depth of breathing over a prolonged period of time.","تنفس كوسماول هو زيادة في معدل وعمق التنفس لفترة زمنية ممتدة.",1,"صواب."),
+      T("Cheyne-Stokes respiration is characterized by apnea periods of 10–30 seconds between cycles.","يتميز تنفس شاين-ستوكس بفترات انقطاع نفس تتراوح بين 10 و30 ثانية بين الدورات التنفسية.",1,"صواب."),
+      T("External respiration is the interchange of oxygen and carbon dioxide between the circulating blood and cells throughout the body.","التنفس الخارجي هو تبادل الأكسجين وثاني أكسيد الكربون بين الدم الدائر وخلايا الجسم.",0,"خطأ: التبادل الغازي بين الدم الدائر وخلايا الجسم يُسمى التنفس الداخلي (Internal respiration)، أما الخارجي فيتم بين الحويصلات الهوائية والدم."),
+      T("Inhalation lasts from 1 to 1.5 seconds, while exhalation lasts from 2 to 3 seconds.","يستغرق الشهيق من 1 إلى 1.5 ثانية، بينما يستغرق الزفير من 2 إلى 3 ثوانٍ.",1,"صواب."),
+      T("Pulse pressure is the difference between systolic and diastolic pressure.","ضغط النبض هو الفرق بين الضغط الانقباضي والضغط الانبساطي.",1,"صواب."),
+      T("Blood volume is one of the four hemodynamic regulators for blood pressure control.","يُعد حجم الدم أحد المنظمات الهيموديناميكية الأربعة للتحكم في ضغط الدم.",1,"صواب."),
+      T("Peripheral vascular resistance is the most important determinant of diastolic pressure.","تُعد المقاومة الوعائية الطرفية المحدد الأهم للضغط الانبساطي.",1,"صواب."),
+      T("Blood viscosity increases markedly when the hematocrit is more than 60–65.","تزداد لزوجة الدم بشكل ملحوظ عندما يتجاوز الهيماتوكريت (مكداس الدم) 60–65%.",1,"صواب."),
+      T("Systolic blood pressure is primarily a reflection of peripheral vascular resistance.","يعكس ضغط الدم الانقباضي بالأساس المقاومة الوعائية الطرفية.",0,"خطأ: ضغط الدم الانبساطي هو الذي يعكس المقاومة الوعائية الطرفية بشكل أساسي، بينما يعكس الانقباضي قوة انقباض البطين والنتاج القلبي."),
+      T("Hypertension is determined by a sustained systolic blood pressure of 140 mmHg or greater or a sustained diastolic reading of 90 mmHg or greater.","يُحدَّد فرط ضغط الدم بقراءة انقباضية مستمرة 140 ملم زئبق أو أكثر، أو قراءة انبساطية مستمرة 90 ملم زئبق أو أكثر.",1,"صواب."),
+      T("Orthostatic hypotension refers to a sudden drop of 25 mmHg in systolic pressure and 10 mmHg in diastolic pressure when the patient changes position.","يشير هبوط ضغط الدم الانتصابي إلى انخفاض مفاجئ بمقدار 25 ملم زئبق في الضغط الانقباضي و10 ملم زئبق في الضغط الانبساطي عند تغيير المريض لوضعيته.",1,"صواب.")
+    ]
+  },
+
+  // ========== المجموعة 2: اسئلة مهمة علي اول محاضرتين Fluids & Electrolytes & Vital Signs ==========
+  {
+    lectureIdx:1, lectureShort:"اسئلة مهمة علي اول محاضرتين",
+    name:"أسئلة مهمة على أول محاضرتين: الاختيار من متعدد (MCQ)",
+    nameEn:"1. Fluids & Electrolytes & Vital Signs (MCQ)",
+    questions:[
+      M("Orthostatic hypotension refers to a sudden drop in systolic pressure of:","يشير هبوط ضغط الدم الانتصابي إلى انخفاض مفاجئ في الضغط الانقباضي بمقدار:",["10 mmHg|10 ملم زئبق","15 mmHg|15 ملم زئبق","25 mmHg|25 ملم زئبق","30 mmHg|30 ملم زئبق"],2,"وفقاً للمنهج: يُعرف هبوط ضغط الدم الانتصابي بانخفاض مفاجئ بمقدار 25 ملم زئبق في الضغط الانقباضي و10 ملم زئبق في الانبساطي عند تغيير الوضعية."),
+      M("Cardiac output is defined as:","يُعرَّف النتاج القلبي بأنه:",["The volume of blood pumped by the heart in 1 minute|حجم الدم الذي يضخه القلب في دقيقة واحدة","The volume of blood pumped per ventricular contraction|حجم الدم المضخوخ في كل انقباض بطيني","The volume of blood in the circulatory system|حجم الدم في الجهاز الدوري","The thickness of the blood|لزوجة الدم"],0,"النتاج القلبي (Cardiac output) هو حجم الدم الذي يضخه القلب خلال دقيقة واحدة."),
+      M("Which of the following is a clinical manifestation of hypercalcemia?","أي مما يلي يُعد مظهراً سريرياً لفرط كالسيوم الدم؟",["Tetany|التكزز (التشنج التكززي)","Carpopedal spasm|التشنج الرسغي القدمي","Pathologic fracture|كسر مرضي","Convulsions|اختلاجات (تشنجات)"],2,"تُعد الكسور المرضية من مظاهر فرط كالسيوم الدم (بسبب ارتشاف الكالسيوم من العظام)، بينما التكزز والتشنج الرسغي القدمي والاختلاجات من علامات نقص الكالسيوم."),
+      M("Chvostek's sign and Trousseau's sign are associated with:","ترتبط علامة شوفوستيك وعلامة تروسو بـ:",["Hypokalemia|نقص بوتاسيوم الدم","Hyperkalemia|فرط بوتاسيوم الدم","Hypocalcemia|نقص كالسيوم الدم","Hypercalcemia|فرط كالسيوم الدم"],2,"تُعد علامتا شوفوستيك وتروسو من العلامات السريرية المميزة لتهيج الأعصاب العضلي في نقص كالسيوم الدم (Hypocalcemia)."),
+      M("Which of the following is defined as an increased rate and depth of breathing over a prolonged period of time?","أي مما يلي يُعرَّف بزيادة معدل وعمق التنفس لفترة زمنية ممتدة؟",["Cheyne-Stokes respiration|تنفس شاين-ستوكس","Kussmaul's respiration|تنفس كوسماول","Hyperventilation|فرط التهوية","Dyspnea|ضيق التنفس (الزلة التنفسية)"],1,"يتميز تنفس كوسماول (Kussmaul's respiration) بزيادة سرعة وعمق التنفس بشكل مستمر لفترة ممتدة."),
+      M("Which of the following is a major physiological pulmonary function?","أي مما يلي يُعد من الوظائف الفسيولوجية الرئوية الرئيسية؟",["Ventilation|التهوية","Diffusion|الانتشار","Transport|النقل","All of the above|جميع ما سبق"],3,"تشمل الوظائف الفسيولوجية الرئوية الرئيسية التهوية (Ventilation) والانتشار (Diffusion) ونقل الغازات (Transport)."),
+      M("Which of the following is an objective finding in fluid volume deficit?","أي مما يلي يُعد علامة موضوعية (سريرية) في نقص حجم السوائل؟",["Bounding pulse|نبض قافز (ممتلئ وقوي)","Crackles in the lungs|خراخر في الرئتين","Oliguria with high specific gravity|شح (قلة) البول مع ارتفاع الكثافة النوعية","Engorged neck veins|احتقان (تمدد) أوردة الرقبة"],2,"يسبب نقص حجم السوائل قلة البول وتركيزه (ارتفاع الكثافة النوعية)، بينما النبض القافز والخراخر واحتقان أوردة الرقبة من علامات زيادة حجم السوائل."),
+      M("Which hormone increases sodium retention in the distal nephron?","أي هرمون يزيد من احتباس الصوديوم في الكليون (النفرون) البعيد؟",["ADH|الهرمون المضاد لإدرار البول (ADH)","Aldosterone|الألدوستيرون","ANP|الببتيد الأذيني المدر للصوديوم (ANP)","Parathormone|هرمون جارات الدرقية (الباراثورمون)"],1,"يعزز الألدوستيرون احتباس الصوديوم (وبالتالي الماء) في الأنبوب الكلوي البعيد."),
+      M("Which of the following groups is at risk for hypothermia?","أي من الفئات التالية أكثر عرضة لخطر انخفاض حرارة الجسم؟",["Elderly people|كبار السن","Children and infants|الأطفال والرضع","Alcoholics|المصابون بإدمان الكحول","All of the above|جميع ما سبق"],3,"يُعد كبار السن والرضع والأطفال والمصابون بإدمان الكحول من الفئات الأكثر عرضة لانخفاض حرارة الجسم."),
+      M("Which pulse site is used to assess circulation to the feet?","أي موضع للنبض يُستخدم لتقييم التروية الدموية للقدمين؟",["Dorsalis pedis|شريان ظهر القدم (Dorsalis pedis)","Femoral|الفخذي","Popliteal|المأبضي","Brachial|العضدي"],0,"يُستخدم نبض شريان ظهر القدم (Dorsalis pedis) لتقييم التروية الدموية للقدمين."),
+      M("Which electrolyte is the major anion in the intracellular fluid?","أي كهرل يُعد الأنيون الرئيسي في السائل داخل الخلايا؟",["Chloride|الكلوريد","Bicarbonate|البيكربونات","Phosphate|الفوسفات","Sulfate|الكبريتات"],2,"الفوسفات هو الأنيون الرئيسي داخل الخلايا."),
+      M("Which hormone promotes calcium excretion and phosphate excretion?","أي هرمون يعزز إطراح كلٍ من الكالسيوم والفوسفات؟",["Parathormone|هرمون جارات الدرقية (الباراثورمون)","Calcitonin|الكالسيتونين","Aldosterone|الألدوستيرون","ANP|الببتيد الأذيني المدر للصوديوم (ANP)"],1,"يعزز الكالسيتونين إطراح الكالسيوم والفوسفات عبر الكلى لخفض مستوى الكالسيوم في الدم."),
+      M("Respiration is defined as:","يُعرَّف التنفس بأنه:",["Transport of oxygen from the atmosphere to body cells|نقل الأكسجين من الغلاف الجوي إلى خلايا الجسم","Transport of carbon dioxide from cells to the atmosphere|نقل ثاني أكسيد الكربون من الخلايا إلى الغلاف الجوي","The act of breathing and gas exchange|عملية التنفس وتبادل الغازات","All of the above|جميع ما سبق"],3,"يشمل التنفس عملية الشهيق والزفير وتبادل ونقل الأكسجين وثاني أكسيد الكربون بين الجو وخلايا الجسم."),
+      M("Hypertension is determined by:","يُشخَّص (يُحدَّد) فرط ضغط الدم من خلال:",["A sustained systolic reading of 140 mmHg or greater|قراءة انقباضية مستمرة 140 ملم زئبق أو أكثر","A sustained diastolic reading of 90 mmHg or greater|قراءة انبساطية مستمرة 90 ملم زئبق أو أكثر","Both A and B|كلاهما (A و B)","A systolic reading less than 95 mmHg|قراءة انقباضية أقل من 95 ملم زئبق"],2,"يُحدد ارتفاع ضغط الدم بقراءة انقباضية مستمرة ≥ 140 ملم زئبق أو قراءة انبساطية مستمرة ≥ 90 ملم زئبق."),
+      M("What is the normal serum magnesium range?","ما المعدل الطبيعي لمستوى المغنيسيوم في المصل؟",["1.3–2.1 mEq/L|1.3–2.1 ملي مكافئ/لتر","2.5–4.5 mg/dL|2.5–4.5 ملغ/ديسيلتر","3.5–5 mEq/L|3.5–5 ملي مكافئ/لتر","8.5–10.5 mg/dL|8.5–10.5 ملغ/ديسيلتر"],0,"المعدل الطبيعي لمغنيسيوم المصل هو 1.3–2.1 ملي مكافئ/لتر (mEq/L)."),
+      M("Which electrolyte is essential for blood clotting and enzyme activation?","أي كهرل يُعد ضرورياً لتخثر الدم وتنشيط الإنزيمات؟",["Sodium|الصوديوم","Potassium|البوتاسيوم","Calcium|الكالسيوم","Phosphorus|الفوسفور"],2,"الكالسيوم ضروري لتخثر الدم، وتنشيط الإنزيمات، وانقباض العضلات، ونقل السيال العصبي."),
+      M("All of the following is one of the four hemodynamic regulators for blood pressure control, EXCEPT?","كل مما يلي يُعد أحد المنظمات الهيموديناميكية الأربعة للتحكم في ضغط الدم، ما عدا:",["Blood volume|حجم الدم","Cardiac output|النتاج القلبي","Peripheral vascular resistance|المقاومة الوعائية الطرفية","Pulse rate|معدل النبض"],3,"المنظمات الهيموديناميكية الأربعة هي: حجم الدم، النتاج القلبي، المقاومة الوعائية الطرفية، ولزوجة الدم (وليس معدل النبض)."),
+      M("All of the following is a common error in assessing blood pressure, EXCEPT?","كل مما يلي يُعد خطأً شائعاً عند قياس ضغط الدم، ما عدا:",["Bladder cuff too narrow or too wide|كون كفة جهاز الضغط ضيقة جداً أو واسعة جداً","Arm unsupported|عدم إسناد (دعم) الذراع","Deflating the cuff too quickly or too slowly|تفريغ الهواء من الكفة بسرعة زائدة أو ببطء شديد","The arm at heart level|وضع الذراع في مستوى القلب"],3,"وضع الذراع في مستوى القلب هو الطريقة الصحيحة لقياس ضغط الدم وليس خطأً."),
+      M("Flat or inverted T waves and depressed ST segment are associated with:","ترتبط موجات T المسطحة أو المقلوبة وانخفاض قطعة ST في تخطيط القلب بـ:",["Hypokalemia|نقص بوتاسيوم الدم","Hyperkalemia|فرط بوتاسيوم الدم","Hypercalcemia|فرط كالسيوم الدم","Hyponatremia|نقص صوديوم الدم"],0,"يُسبب نقص بوتاسيوم الدم (Hypokalemia) تسطح أو انقلاب موجة T وانخفاض قطعة ST."),
+      M("Which laboratory finding is expected in fluid volume deficit?","أي نتيجة مخبرية يُتوقع ظهورها في نقص حجم السوائل؟",["Decreased hematocrit|انخفاض الهيماتوكريت (مكداس الدم)","Increased BUN|ارتفاع نيتروجين يوريا الدم (BUN)","Decreased specific gravity of urine|انخفاض الكثافة النوعية للبول","Decreased BUN|انخفاض نيتروجين يوريا الدم (BUN)"],1,"يؤدي تركز الدم في نقص حجم السوائل إلى ارتفاع نيتروجين يوريا الدم (BUN) والهيماتوكريت وارتفاع الكثافة النوعية للبول."),
+      M("Core body temperature remains relatively constant at:","تبقى درجة حرارة الجسم الأساسية (الداخلية) ثابتة نسبياً عند:",["35°C|35° مئوية","36°C|36° مئوية","37°C|37° مئوية","38°C|38° مئوية"],2,"تبقى درجة الحرارة الداخلية الأساسية للجسم ثابتة نسبياً عند 37° مئوية."),
+      M("Which of the following increases heat production in the body?","أي مما يلي يزيد من إنتاج الحرارة في الجسم؟",["Decreased metabolic rate|انخفاض معدل الأيض","Muscle activity|النشاط العضلي","Decreased thyroxin output|انخفاض إفراز هرمون الثيروكسين","Sleep|النوم"],1,"يزيد النشاط العضلي (مثل التمرين الرياضي والارتعاش) من إنتاج الحرارة في الجسم."),
+      M("Which of the following is objective finding in fluid volume excess?","أي مما يلي يُعد علامة موضوعية (Objective) في زيادة حجم السوائل؟",["Thirst|العطش","Dizziness|الدوخة","Dyspnea|ضيق التنفس (الزلة التنفسية)","Constant, irritating cough|سعال مستمر ومهيّج"],3,"السعال المستمر المهيّج (Constant, irritating cough) علامة موضوعية في زيادة حجم السوائل، بينما ضيق التنفس عرض ذاتي (Subjective) في زيادة السوائل، والعطش والدوخة أعراض ذاتية في نقص السوائل."),
+      M("Which of the following is a sign of fluid volume excess?","أي مما يلي يُعد علامة على زيادة حجم السوائل؟",["Sunken eyes|غؤور العينين","Decreased skin turgor|انخفاض مرونة (امتلاء) الجلد","Pitting edema|وذمة منطبعة (تترك أثراً بالضغط)","Furrowed tongue|لسان متشقق"],2,"الوذمة المنطبعة علامة مميزة لاحتباس وزيادة السوائل، بينما غؤور العينين وانخفاض مرونة الجلد وتشقق اللسان من علامات الجفاف ونقص السوائل."),
+      M("Which pulse site is used for infants and when the radial pulse is inaccessible?","أي موضع للنبض يُستخدم للرضع وعند تعذر الوصول إلى النبض الكعبري؟",["Temporal|الصدغي","Carotid|السباتي","Radial|الكعبري","Popliteal|المأبضي (خلف الركبة)"],0,"يُستخدم النبض الصدغي (Temporal) عند الرضع وعندما يتعذر جس النبض الكعبري."),
+      M("Which of the following is defined as the ability to breathe comfortably only in an upright position?","أي مما يلي يُعرَّف بالقدرة على التنفس براحة في الوضع المنتصب (الجالس) فقط؟",["Apnea|انقطاع النفس","Orthopnea|ضيق النفس الاضطجاعي (Orthopnea)","Hyperventilation|فرط التهوية","Hypoventilation|نقص التهوية"],1,"ضيق النفس الاضطجاعي (Orthopnea) يعني أن المريض يضيق نفسه عند الاستلقاء ولا يتنفس براحة إلا في وضع الجلوس أو الانتصاب."),
+      M("Bradycardia is an abnormally slow pulse rate, less than _______ beats per minute.","بطء القلب (Bradycardia) هو بطء غير طبيعي في معدل النبض، أقل من _______ نبضة في الدقيقة.",["60|60","80|80","100|100","70|70"],0,"يُعرَّف بطء القلب (Bradycardia) بانخفاض معدل النبض لدى البالغ إلى أقل من 60 نبضة في الدقيقة."),
+      M("________ is referred to as normal respiration, with a rate of approximately 12–20 respirations per minute","________ يُشير إلى التنفس الطبيعي، بمعدل يتراوح تقريباً بين 12–20 نفساً في الدقيقة.",["Apnea|انقطاع النفس (Apnea)","Eupnea|التنفس الطبيعي (Eupnea)","Tachypnea|تسرع التنفس (Tachypnea)","Oropnea|أوروبنيا (Oropnea)"],1,"يُطلق مصطلح Eupnea على التنفس الطبيعي الهادئ والمنتظم بمعدل 12–20 نفساً في الدقيقة."),
+      M("Pulse is defined as:","يُعرَّف النبض بأنه:",["The wave of blood within an artery created by contraction of the left ventricle|موجة الدم داخل الشريان الناتجة عن انقباض البطين الأيسر","Contraction of the right atrium|انقباض الأذين الأيمن","Blood flow in the veins|تدفق الدم في الأوردة","Contraction of the right ventricle|انقباض البطين الأيمن"],0,"النبض هو موجة الدم المحسوسة داخل الشريان والناتجة عن انقباض البطين الأيسر للقلب."),
+      M("________ is the difference between systolic and diastolic pressure","________ هو الفرق بين الضغط الانقباضي والضغط الانبساطي.",["Pulse|النبض","Arterial pressure|الضغط الشرياني","Pulse pressure|ضغط النبض (Pulse pressure)","Stroke volume|حجم الضربة"],2,"ضغط النبض (Pulse pressure) هو ناتج طرح الضغط الانبساطي من الضغط الانقباضي (مثلاً 120 - 80 = 40 ملم زئبق).")
+    ]
+  },
+  {
+    lectureIdx:1, lectureShort:"اسئلة مهمة علي اول محاضرتين",
+    name:"أسئلة مهمة على أول محاضرتين: الصواب والخطأ (T/F)",
+    nameEn:"2. Fluids & Electrolytes & Vital Signs (True / False)",
+    questions:[
+      T("Orthostatic hypotension refers to a sudden drop of 25 mmHg in systolic pressure and 10 mmHg in diastolic pressure when the patient changes position.","يشير هبوط ضغط الدم الانتصابي إلى انخفاض مفاجئ بمقدار 25 ملم زئبق في الضغط الانقباضي و10 ملم زئبق في الضغط الانبساطي عند تغيير المريض لوضعيته.",1,"صواب."),
+      T("Peripheral vascular resistance is the most important determinant of diastolic pressure.","تُعد المقاومة الوعائية الطرفية المحدد الأهم للضغط الانبساطي.",1,"صواب."),
+      T("Fluid volume excess is most commonly caused by an increase in sodium","تحدث زيادة حجم السوائل في الغالب بسبب زيادة الصوديوم.",1,"صواب."),
+      T("Hyperkalemia is a serum potassium level greater than 5.0 mEq/L","فرط بوتاسيوم الدم هو ارتفاع مستوى البوتاسيوم في المصل إلى أكثر من 5.0 ملي مكافئ/لتر.",1,"صواب."),
+      T("Calcium and phosphorus have an inverse relationship in the body","توجد علاقة عكسية بين الكالسيوم والفوسفور في الجسم.",1,"صواب."),
+      T("Aldosterone increases sodium retention in the distal nephron","يزيد الألدوستيرون من احتباس الصوديوم في الكليون (النفرون) البعيد.",1,"صواب."),
+      T("Systolic blood pressure is primarily a reflection of peripheral vascular resistance","يعكس ضغط الدم الانقباضي بالأساس المقاومة الوعائية الطرفية.",0,"خطأ: ضغط الدم الانبساطي هو الذي يعكس المقاومة الوعائية الطرفية بشكل أساسي، بينما يعكس الانقباضي قوة انقباض البطين والنتاج القلبي."),
+      T("Kussmaul's respiration is an increased rate and depth of breathing over a prolonged period of time.","تنفس كوسماول هو زيادة في معدل وعمق التنفس لفترة زمنية ممتدة.",1,"صواب."),
+      T("A respiratory rate of less than 12 breaths per minute is called tachypnea","معدل التنفس الأقل من 12 نفساً في الدقيقة يُسمى تسرع التنفس (Tachypnea).",0,"خطأ: معدل التنفس الأقل من 12 نفساً في الدقيقة يُسمى بطء التنفس (Bradypnea)، أما تسرع التنفس (Tachypnea) فهو زيادة المعدل عن 20 نفساً في الدقيقة."),
+      T("Crackles in the lungs and bounding pulse are signs of fluid volume deficit","تُعد الخراخر الرئوية والنبض القافز من علامات نقص حجم السوائل.",0,"خطأ: الخراخر الرئوية والنبض القافز من علامات زيادة حجم السوائل (Fluid volume excess)."),
+      T("Insensible fluid loss occurs through the skin and lungs","يحدث فقدان السوائل غير المحسوس عبر الجلد والرئتين.",1,"صواب."),
+      T("External respiration is the interchange of oxygen and carbon dioxide between the circulating blood and cells throughout the body.","التنفس الخارجي هو تبادل الأكسجين وثاني أكسيد الكربون بين الدم الدائر وخلايا الجسم.",0,"خطأ: التبادل الغازي بين الدم الدائر وخلايا الجسم يُسمى التنفس الداخلي (Internal respiration)، أما الخارجي فيتم بين الحويصلات الهوائية والدم."),
+      T("Paroxysmal nocturnal dyspnea is characterized by attacks of severe shortness of breath that wake a person from sleep","يتميز ضيق النفس الانتيابي الليلي بنوبات من ضيق التنفس الشديد التي توقظ الشخص من نومه.",1,"صواب."),
+      T("Cheyne-Stokes respiration is characterized by apnea periods of 10–30 seconds between cycles.","يتميز تنفس شاين-ستوكس بفترات انقطاع نفس تتراوح بين 10 و30 ثانية بين الدورات التنفسية.",1,"صواب."),
+      T("Body temperature increases with advancing age.","تزداد درجة حرارة الجسم مع التقدم في العمر.",0,"خطأ: تنخفض درجة حرارة الجسم قليلاً مع التقدم في العمر.")
+    ]
+  }
+];
+
+const LECTURES=[
+  { idx:0, nameEn:"بنكين الميد (السوائل والكهارل + العلامات الحيوية)", shortName:"بنكين الميد", origName:"بنكين الميد", partIndices:[0,1,2,3] },
+  { idx:1, nameEn:"اسئلة مهمة علي اول محاضرتين Fluids & Electrolytes & Vital Signs", shortName:"اسئلة مهمة علي اول محاضرتين", origName:"اسئلة مهمة علي اول محاضرتين Fluids & Electrolytes & Vital Signs", partIndices:[4,5] }
+];
+
+const QUESTION_BANK=RAW_PARTS.map(function(part){
+  return{
+    name:part.name,
+    nameEn:part.nameEn,
+    originalName:part.name,
+    lectureIdx:part.lectureIdx,
+    lectureShort:part.lectureShort,
+    questions:part.questions.map(function(q,idx){return Object.assign({},q,{num:idx+1})})
+  };
+});
+
+LECTURES.forEach(function(lec){
+  lec.totalQuestions=lec.partIndices.reduce(function(sum,pi){return sum+QUESTION_BANK[pi].questions.length;},0);
+});
+
+const EXPLAINS={
+  "بنكين الميد":{
+    text_ar:"يشمل هذا الجزء بنكي الأسئلة الأساسيين بإجمالي 118 سؤالاً:\n1) السوائل والكهارل (60 سؤالاً: 30 اختياري + 30 صواب وخطأ): توزيع سوائل الجسم (60% من الوزن، ICF الثلثان وECF الثلث)، الهرمونات المنظمة (ADH، الألدوستيرون، ANP)، المستويات الطبيعية للكهارل، ومظاهر نقص وزيادة السوائل وتغيرات ECG.\n2) العلامات الحيوية (58 سؤالاً: 30 اختياري + 28 صواب وخطأ): درجة الحرارة (الأساسية 37°C وموانع القياس الفموي والحمى وانخفاض الحرارة)، النبض (60–100 نبضة/دقيقة ومواضعه)، التنفس (12–20 نفساً/دقيقة والأنماط التنفسية غير الطبيعية)، وضغط الدم (المنظمات الهيموديناميكية، فرط الضغط ≥ 140/90، والهبوط الانتصابي).",
+    text_en:"Includes the two main QBank topics (118 Questions):\n1) Fluids & Electrolytes (60 Qs: 30 MCQ + 30 T/F): Body fluid compartments (60% adult weight, 2/3 ICF, 1/3 ECF), hormonal regulation (ADH, Aldosterone, ANP), normal electrolyte ranges, fluid imbalances, and ECG changes.\n2) Vital Signs (58 Qs: 30 MCQ + 28 T/F): Temperature (core 37°C, oral contraindications, fever/hypothermia), Pulse (60–100 bpm, sites), Respiration (12–20/min, abnormal patterns), and Blood Pressure (hemodynamic regulators, hypertension ≥140/90, orthostatic hypotension)."
+  },
+  "اسئلة مهمة علي اول محاضرتين Fluids & Electrolytes & Vital Signs":{
+    text_ar:"يشمل مجموعة أسئلة مهمة وشاملة على أول محاضرتين (Fluids & Electrolytes & Vital Signs) بإجمالي 45 سؤالاً:\n• السؤال الأول (30 سؤال اختيار من متعدد): يغطي مفاهيم السوائل والكهارل والعلامات الحيوية، بما فيها الأسئلة المهمة والمركّزة مثل:\n  - المنظمات الهيموديناميكية الأربعة للضغط (EXCEPT Pulse rate)\n  - الأخطاء الشائعة في قياس الضغط (EXCEPT The arm at heart level)\n  - العلامة الموضوعية في زيادة السوائل (Constant, irritating cough)\n  - بطء القلب (< 60) والتنفس الطبيعي (Eupnea) وضغط النبض (Pulse pressure).\n• السؤال الثاني (15 سؤال صواب وخطأ): يتضمن تقييم مفاهيم الهبوط الانتصابي، المقاومة الطرفية، السوائل والكهارل، تنفس كوسماول وشاين-ستوكس، وضيق النفس الانتيابي الليلي (PND).",
+    text_en:"Includes 45 important questions covering the first two lectures (Fluids & Electrolytes & Vital Signs):\n• Part 1 (30 MCQs): Covers Fluids, Electrolytes, and Vital Signs including key concepts (BP hemodynamic regulators EXCEPT pulse rate, BP errors EXCEPT arm at heart level, objective finding in FVE = constant irritating cough, bradycardia <60, eupnea, pulse pressure).\n• Part 2 (15 True/False): Covers orthostatic hypotension, PVR, electrolyte balances, Kussmaul's & Cheyne-Stokes respirations, insensible fluid loss, external respiration, and paroxysmal nocturnal dyspnea (PND)."
+  },
+  "السوائل والكهارل: الاختيار من متعدد (MCQ)":{
+    text_ar:"يشمل 30 سؤال اختيار من متعدد حول توزيع سوائل الجسم وتنظيمها الهرموني (ADH، الألدوستيرون، ANP)، ومستويات الكهارل الطبيعية (الصوديوم، البوتاسيوم، الكالسيوم، المغنيسيوم، الفوسفات)، ومظاهر نقص وزيادة السوائل وتغيرات تخطيط القلب في اختلال الكهارل.",
+    text_en:"Covers 30 MCQs on body fluid compartments, hormonal regulation (ADH, Aldosterone, ANP), normal electrolyte ranges (Na, K, Ca, Mg, Phosphate), fluid volume imbalances, and ECG changes."
+  },
+  "السوائل والكهارل: الصواب والخطأ (T/F)":{
+    text_ar:"يشمل 30 سؤال صواب وخطأ حول سوائل الجسم داخل وخارج الخلايا، الفقدان غير المحسوس للسوائل، دور الهرمونات في التوازن، العلاقة العكسية بين الكالسيوم والفوسفور، ومظاهر نقص وزيادة السوائل والكهارل.",
+    text_en:"Covers 30 True/False statements on ICF/ECF compartments, insensible fluid loss, hormonal balance, inverse calcium-phosphorus relationship, and fluid/electrolyte imbalances."
+  },
+  "العلامات الحيوية: الاختيار من متعدد (MCQ)":{
+    text_ar:"يشمل 30 سؤال اختيار من متعدد حول درجة الحرارة وموانع ودواعي طرق قياسها والحمى وانخفاض الحرارة، والنبض ومواضعه وخصائصه، والتنفس والأنماط التنفسية (كوسماول، ضيق النفس الاضطجاعي)، وضغط الدم ومنظماته الهيموديناميكية والهبوط الانتصابي.",
+    text_en:"Covers 30 MCQs on body temperature routes and fever/hypothermia, pulse sites and normal rates, respiration and abnormal patterns, and blood pressure hemodynamic regulators and hypertension."
+  },
+  "العلامات الحيوية: الصواب والخطأ (T/F)":{
+    text_ar:"يشمل 28 سؤال صواب وخطأ حول العلامات الحيوية التقليدية والألم كعلامة خامسة، وتأثير العمر والإباضة على الحرارة، وبطء وتسرع النبض والتنفس، والتنفس الخارجي والداخلي، وضغط النبض واللزوجة والهبوط الانتصابي.",
+    text_en:"Covers 28 True/False statements on traditional vital signs & pain, temperature variations, bradycardia/bradypnea, external vs. internal respiration, pulse pressure, viscosity, and orthostatic hypotension."
+  },
+  "أسئلة مهمة على أول محاضرتين: الاختيار من متعدد (MCQ)":{
+    text_ar:"يشمل 30 سؤال اختيار من متعدد مهمة على أول محاضرتين في السوائل والكهارل والعلامات الحيوية، مع توضيح الإجابات الدقيقة.",
+    text_en:"Covers 30 important MCQs on the first two lectures: Fluids, Electrolytes, and Vital Signs."
+  },
+  "أسئلة مهمة على أول محاضرتين: الصواب والخطأ (T/F)":{
+    text_ar:"يشمل 15 سؤال صواب وخطأ مهمة على أول محاضرتين، ويغطي ضغط الدم والكهارل والتنفس وضيق النفس الانتيابي الليلي والحرارة مع التقدم في العمر.",
+    text_en:"Covers 15 important True/False statements on Fluids & Electrolytes and Vital Signs."
+  }
+};
+
+const LS_KEY='fundamentals_nursing_qbank_v3';
+let state={mode:'practice',order:'device',showTranslation:true,timerSeconds:0,quizQuestions:[],currentIndex:0,correctCount:0,wrongCount:0,answered:false,selectedOptionIdx:null,sessionMistakes:[],timerInterval:null,timeLeft:0,questionStates:[]};
+let maleEnglishVoice=null,currentExplainLang='ar',currentExplainName='';
+
+function safeGetLS(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function safeSetLS(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function safeRemoveLS(k){try{localStorage.removeItem(k)}catch(e){}}
+
+function setTheme(t){
+  document.body.classList.toggle('light',t==='light');
+  document.querySelectorAll('.theme-toggle button').forEach(b=>{b.classList.toggle('active',b.dataset.theme===t)});
+  safeSetLS('fundamentals_theme',t);
+}
+function loadProgress(){try{const r=safeGetLS(LS_KEY);if(!r)return{attempted:{},mistakes:{}};return JSON.parse(r)}catch(e){return{attempted:{},mistakes:{}}}}
+function saveProgress(p){safeSetLS(LS_KEY,JSON.stringify(p))}
+function qid(s,n){return s+'___'+n}
+
+function isTFQuestion(q){
+  if(q.options&&q.options.length===2){
+    const o0=(q.options[0].en||'').trim().toLowerCase(),o1=(q.options[1].en||'').trim().toLowerCase();
+    return(o0==='true'||o0.startsWith('true'))&&(o1==='false'||o1.startsWith('false'));
+  }
+  return false;
+}
+
+function showExplanation(name){
+  currentExplainName=name;
+  const box=document.getElementById('section-explanation'),title=document.getElementById('explain-title'),textDiv=document.getElementById('explain-text');
+  const d=EXPLAINS[name];
+  title.textContent=name;
+  if(!d){textDiv.textContent=currentExplainLang==='ar'?'لا يوجد شرح':'No explanation.';box.classList.add('show');updateExplainTextClass();return;}
+  textDiv.innerHTML=(currentExplainLang==='ar'?d.text_ar:d.text_en).replace(/\n/g,'<br>');
+  updateExplainTextClass();
+  box.classList.add('show');
+}
+function updateExplainTextClass(){const t=document.getElementById('explain-text');t.classList.remove('ar','en');t.classList.add(currentExplainLang);}
+function closeExplanation(){document.getElementById('section-explanation').classList.remove('show');}
+function setExplainLang(l){currentExplainLang=l;document.querySelectorAll('.explain-controls .lang-btn').forEach(b=>{b.classList.toggle('active',b.dataset.lang===l)});if(currentExplainName)showExplanation(currentExplainName);}
+
+function updateHomeStats(){
+  const p=loadProgress(),keys=Object.keys(p.attempted||{});let c=0,w=0;
+  keys.forEach(k=>{if(p.attempted[k]==='correct')c++;else w++});
+  const total=keys.length,pct=total?Math.round((c/total)*100):0;
+  document.getElementById('statAttempted').textContent=total;
+  document.getElementById('statCorrect').textContent=c;
+  document.getElementById('statWrong').textContent=w;
+  document.getElementById('progressPercent').innerHTML=pct+'<small>%</small>';
+  document.getElementById('progressCircle').style.strokeDashoffset=176-(pct/100)*176;
+  updateWeakSectionSuggestion(p);
+}
+
+function updateWeakSectionSuggestion(p){
+  const att=p.attempted||{};let bestIdx=-1,bestRate=0,bestName='';
+  QUESTION_BANK.forEach((sec,idx)=>{
+    let a=0,w=0;sec.questions.forEach(q=>{const k=qid(sec.name,q.num);if(att[k]!==undefined){a++;if(att[k]==='wrong')w++}});
+    if(a>=2){const rate=w/a;if(rate>bestRate){bestRate=rate;bestIdx=idx;bestName=sec.name}}
+  });
+  const link=document.getElementById('weakLink');
+  if(bestIdx>=0&&bestRate>0){
+    link.style.display='flex';document.getElementById('weakSectionName').textContent=bestName;
+    document.getElementById('weakSectionRate').textContent=Math.round(bestRate*100)+'%';link.dataset.sectionIdx=bestIdx;
+  }else link.style.display='none';
+}
+
+function syncLectureHeaderState(lecIdx){
+  const grp=document.querySelector('.lecture-group[data-lec-idx="'+lecIdx+'"]');
+  if(!grp)return;
+  const header=grp.querySelector('.lecture-header'),icon=header.querySelector('.lec-check i');
+  const items=grp.querySelectorAll('.section-item'),act=grp.querySelectorAll('.section-item.active').length;
+  header.classList.remove('active','partial');
+  if(act===items.length&&items.length>0){header.classList.add('active');icon.className='fas fa-check';}
+  else if(act>0){header.classList.add('partial');icon.className='fas fa-minus';}
+  else{icon.className='';}
+}
+
+function buildSectionList(){
+  const wrap=document.getElementById('section-list');if(!wrap)return;
+  wrap.innerHTML='';
+  LECTURES.forEach(lec=>{
+    const grp=document.createElement('div');
+    grp.className='lecture-group expanded';
+    grp.dataset.lecIdx=lec.idx;
+
+    const header=document.createElement('div');
+    header.className='lecture-header active';
+
+    const cw=document.createElement('div');cw.className='lec-check-wrap';
+    const chk=document.createElement('span');chk.className='lec-check';chk.innerHTML='<i class="fas fa-check"></i>';
+    cw.appendChild(chk);
+    cw.onclick=(e)=>{
+      e.stopPropagation();
+      const items=grp.querySelectorAll('.section-item');
+      const allAct=Array.from(items).every(el=>el.classList.contains('active'));
+      items.forEach(el=>el.classList.toggle('active',!allAct));
+      syncLectureHeaderState(lec.idx);
+      updateToggleAllButton();
+    };
+
+    const tw=document.createElement('div');tw.className='lec-title-wrap';
+    tw.innerHTML=`<span class="lec-title">${lec.nameEn}</span><span class="lec-sub-meta">${lec.partIndices.length} أجزاء • ${lec.totalQuestions} سؤال (اضغط لفتح الأجزاء)</span>`;
+
+    const aw=document.createElement('div');aw.className='lec-actions';
+    const pBtn=document.createElement('button');pBtn.className='play-part-btn';pBtn.type='button';pBtn.innerHTML='<i class="fas fa-play"></i> ابدأ';
+    pBtn.onclick=(e)=>{e.stopPropagation();launchParts(lec.partIndices);};
+
+    const pdfBtn=document.createElement('button');pdfBtn.className='pdf-btn';pdfBtn.type='button';pdfBtn.title='تحميل الجزء كامل PDF';
+    pdfBtn.innerHTML='<i class="fas fa-file-pdf"></i>';
+    pdfBtn.onclick=(e)=>{e.stopPropagation();openPdfModal(lec.partIndices);};
+
+    const iBtn=document.createElement('button');iBtn.className='info-btn';iBtn.type='button';iBtn.innerHTML='<i class="fas fa-info-circle"></i>';
+    iBtn.onclick=(e)=>{e.stopPropagation();showExplanation(lec.origName);};
+
+    const cnt=document.createElement('span');cnt.className='cnt';cnt.textContent=lec.totalQuestions;
+    const expIc=document.createElement('i');expIc.className='fas fa-chevron-down lec-expand-icon';
+
+    aw.appendChild(pBtn);aw.appendChild(pdfBtn);aw.appendChild(iBtn);aw.appendChild(cnt);aw.appendChild(expIc);
+    header.appendChild(cw);header.appendChild(tw);header.appendChild(aw);
+    header.onclick=()=>{grp.classList.toggle('expanded');updateExpandAllButton();};
+
+    const partsWrap=document.createElement('div');partsWrap.className='lecture-parts';
+    lec.partIndices.forEach(pIdx=>{
+      const part=QUESTION_BANK[pIdx];
+      const div=document.createElement('div');div.className='section-item active';div.dataset.idx=pIdx;
+
+      const pc=document.createElement('button');pc.className='part-check-btn';pc.type='button';pc.innerHTML='<i class="fas fa-check"></i>';
+      pc.onclick=(e)=>{e.stopPropagation();div.classList.toggle('active');syncLectureHeaderState(lec.idx);updateToggleAllButton();};
+
+      const nd=document.createElement('div');nd.className='sec-title';
+      nd.innerHTML=`<span class="part-ar">${part.name}</span><span class="part-en">${part.nameEn}</span>`;
+      nd.onclick=()=>{div.classList.toggle('active');syncLectureHeaderState(lec.idx);updateToggleAllButton();};
+
+      const pb=document.createElement('div');pb.className='part-btns';
+      const cs=document.createElement('span');cs.className='cnt';cs.textContent=part.questions.length;
+      const sb=document.createElement('button');sb.className='play-part-btn';sb.type='button';sb.innerHTML='<i class="fas fa-play"></i> ابدأ';
+      sb.onclick=(e)=>{e.stopPropagation();launchParts([pIdx]);};
+      const pPdfBtn=document.createElement('button');pPdfBtn.className='pdf-btn';pPdfBtn.type='button';pPdfBtn.title='تحميل الجزء ده PDF';
+      pPdfBtn.innerHTML='<i class="fas fa-file-pdf"></i>';
+      pPdfBtn.onclick=(e)=>{e.stopPropagation();openPdfModal([pIdx]);};
+      const ib=document.createElement('button');ib.className='info-btn';ib.type='button';ib.innerHTML='<i class="fas fa-info-circle"></i>';
+      ib.onclick=(e)=>{e.stopPropagation();showExplanation(part.originalName);};
+
+      pb.appendChild(cs);pb.appendChild(sb);pb.appendChild(pPdfBtn);pb.appendChild(ib);
+      div.appendChild(pc);div.appendChild(nd);div.appendChild(pb);
+      partsWrap.appendChild(div);
+    });
+
+    grp.appendChild(header);grp.appendChild(partsWrap);
+    wrap.appendChild(grp);
+  });
+  updateToggleAllButton();
+  updateExpandAllButton();
+}
+
+function toggleExpandAll(){
+  const grps=document.querySelectorAll('#section-list .lecture-group');
+  const allExp=Array.from(grps).every(g=>g.classList.contains('expanded'));
+  grps.forEach(g=>g.classList.toggle('expanded',!allExp));
+  updateExpandAllButton();
+}
+function updateExpandAllButton(){
+  const grps=document.querySelectorAll('#section-list .lecture-group');
+  const allExp=grps.length>0&&Array.from(grps).every(g=>g.classList.contains('expanded'));
+  const btn=document.getElementById('expandAllBtn');
+  if(btn)btn.textContent=allExp?'قفل الكل':'فتح الكل';
+}
+
+function toggleAllSections(){
+  const items=document.querySelectorAll('#section-list .section-item');
+  const allAct=Array.from(items).every(el=>el.classList.contains('active'));
+  items.forEach(el=>el.classList.toggle('active',!allAct));
+  LECTURES.forEach(l=>syncLectureHeaderState(l.idx));
+  updateToggleAllButton();
+}
+function updateToggleAllButton(){
+  const items=document.querySelectorAll('#section-list .section-item');
+  const activeCount=document.querySelectorAll('#section-list .section-item.active').length;
+  const btn=document.getElementById('selectAllBtn');
+  if(btn)btn.textContent=(activeCount===items.length&&items.length>0)?'إلغاء الكل':'تحديد الكل';
+}
+
+function toggleOptions(t){
+  document.querySelectorAll('.sub-options').forEach(e=>e.classList.remove('show'));
+  const target=document.getElementById(t);if(target)target.classList.add('show');
+  document.querySelectorAll('.action-icon').forEach(e=>e.classList.remove('active'));
+  const activeIcon=document.querySelector(`.action-icon[data-target="${t}"]`);if(activeIcon)activeIcon.classList.add('active');
+}
+function closeAllOptions(){
+  document.querySelectorAll('.sub-options').forEach(e=>e.classList.remove('show'));
+  document.querySelectorAll('.action-icon').forEach(e=>e.classList.remove('active'));
+  const def=document.querySelector('.action-icon[data-target="modeOptions"]');if(def)def.classList.add('active');
+}
+function selectMode(m){state.mode=m;document.querySelectorAll('#modeOptions .action-btn').forEach(e=>{e.classList.toggle('active',e.dataset.mode===m)});closeAllOptions();}
+function selectOrder(o){state.order=o;document.querySelectorAll('#orderOptions .action-btn').forEach(e=>{e.classList.toggle('active',e.dataset.order===o)});closeAllOptions();}
+function selectTranslate(t){state.showTranslation=(t==='yes');document.querySelectorAll('#langOptions .action-btn').forEach(e=>{e.classList.toggle('active',e.dataset.translate===t)});closeAllOptions();}
+function selectTimer(s){state.timerSeconds=s;document.querySelectorAll('#timerOptions .action-btn').forEach(e=>{e.classList.toggle('active',parseInt(e.dataset.timer)===s)});closeAllOptions();}
+function toggleQuizTranslation(){
+  state.showTranslation=!state.showTranslation;
+  document.querySelectorAll('#langOptions .action-btn').forEach(e=>{e.classList.toggle('active',(e.dataset.translate==='yes')===state.showTranslation)});
+  renderQuestion();
+}
+
+function enterApp(){
+  try{
+    document.getElementById('main-screen').style.display='block';
+    buildSectionList();updateHomeStats();
+    setTheme(safeGetLS('fundamentals_theme')||'light');
+    if(window.speechSynthesis){
+      window.speechSynthesis.getVoices();
+      window.speechSynthesis.onvoiceschanged=()=>{window.speechSynthesis.getVoices();maleEnglishVoice=null;};
+    }
+  }catch(err){
+    const wrap=document.getElementById('section-list');
+    if(wrap)wrap.innerHTML='<div style="color:#ef5350;padding:10px;">خطأ: '+err.message+'</div>';
+  }
+}
+function goHome(){stopTimer();document.getElementById('screen-quiz').classList.remove('active');document.getElementById('screen-results').classList.remove('active');document.getElementById('main-screen').style.display='block';updateHomeStats();}
+function quitQuiz(){if(confirm('متأكد تخرج؟')){stopTimer();goHome();}}
+function resetProgress(){if(confirm('متأكد تصفير التقدم؟')){safeRemoveLS(LS_KEY);updateHomeStats();}}
+function shuffleArray(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a;}
+
+function launchParts(idxs){
+  if(!idxs||!idxs.length){alert('اختار جزء واحد على الأقل!');return;}
+  let qs=[];
+  idxs.forEach(idx=>{
+    const sec=QUESTION_BANK[idx];if(!sec)return;
+    sec.questions.forEach(q=>{
+      qs.push(Object.assign({},q,{sectionName:sec.name,options:q.options.map(o=>Object.assign({},o))}));
+    });
+  });
+  if(!qs.length){alert('هذا الجزء لا يحتوي على أسئلة!');return;}
+  if(state.order==='random')qs=shuffleArray(qs);
+  state.quizQuestions=qs;state.currentIndex=0;state.correctCount=0;state.wrongCount=0;state.sessionMistakes=[];
+  state.questionStates=qs.map(()=>({selectedOption:null,answered:false,isCorrect:false,chosenIdxs:[]}));
+  document.getElementById('main-screen').style.display='none';
+  document.getElementById('screen-quiz').classList.add('active');
+  document.getElementById('screen-results').classList.remove('active');
+  const gc=document.getElementById('questions-grid-container');if(gc)gc.classList.remove('show');
+  setupQuizPartNav();
+  renderQuestion();
+}
+
+function startQuiz(){
+  const activeEls=document.querySelectorAll('#section-list .section-item.active');
+  if(!activeEls.length){alert('اختار جزء واحد على الأقل!');return;}
+  launchParts(Array.from(activeEls).map(el=>parseInt(el.dataset.idx)));
+}
+
+function reviewMistakes(){
+  const p=loadProgress(),mistakeKeys=Object.keys(p.mistakes||{});
+  if(!mistakeKeys.length){alert('مفيش أخطاء للمراجعة 🎉');return;}
+  let qs=[];
+  QUESTION_BANK.forEach(sec=>{
+    sec.questions.forEach(q=>{
+      if(mistakeKeys.includes(qid(sec.name,q.num)))
+        qs.push(Object.assign({},q,{sectionName:sec.name,options:q.options.map(o=>Object.assign({},o))}));
+    });
+  });
+  if(!qs.length){alert('مفيش أخطاء للمراجعة 🎉');return;}
+  state.quizQuestions=qs;state.currentIndex=0;state.correctCount=0;state.wrongCount=0;state.sessionMistakes=[];state.mode='practice';
+  state.questionStates=qs.map(()=>({selectedOption:null,answered:false,isCorrect:false,chosenIdxs:[]}));
+  document.getElementById('main-screen').style.display='none';
+  document.getElementById('screen-quiz').classList.add('active');
+  document.getElementById('screen-results').classList.remove('active');
+  const gc=document.getElementById('questions-grid-container');if(gc)gc.classList.remove('show');
+  setupQuizPartNav();
+  renderQuestion();
+}
+
+function startWeakSectionQuiz(){
+  const link=document.getElementById('weakLink'),idx=link.dataset.sectionIdx;
+  if(idx!==undefined)launchParts([parseInt(idx)]);
+}
+
+function getQuizPartsList(){
+  const list=[],seen=new Set();
+  state.quizQuestions.forEach((q,idx)=>{
+    if(!seen.has(q.sectionName)){
+      seen.add(q.sectionName);
+      const sec=QUESTION_BANK.find(s=>s.name===q.sectionName);
+      list.push({
+        key:q.sectionName,
+        label:sec?(sec.lectureShort+' — '+sec.nameEn):q.sectionName,
+        firstIdx:idx,
+        count:state.quizQuestions.filter(x=>x.sectionName===q.sectionName).length
+      });
+    }
+  });
+  return list;
+}
+function jumpAdjPart(delta){
+  const q=state.quizQuestions[state.currentIndex];if(!q)return;
+  const parts=getQuizPartsList();
+  const pIdx=parts.findIndex(p=>p.key===q.sectionName);
+  if(pIdx+delta>=0&&pIdx+delta<parts.length){state.currentIndex=parts[pIdx+delta].firstIdx;renderQuestion();}
+}
+function setupQuizPartNav(){
+  const nav=document.getElementById('quiz-part-nav'),sel=document.getElementById('quiz-part-select');
+  if(!nav||!sel)return;
+  const parts=getQuizPartsList();
+  if(parts.length<=1||state.mode!=='practice'){nav.classList.add('hidden');return;}
+  sel.innerHTML='';
+  parts.forEach(p=>{
+    const opt=document.createElement('option');
+    opt.value=p.key;opt.textContent=p.label+' ('+p.count+')';
+    sel.appendChild(opt);
+  });
+  sel.onchange=()=>{
+    const k=sel.value;
+    const t=state.quizQuestions.findIndex(q=>q.sectionName===k);
+    if(t>=0){state.currentIndex=t;renderQuestion();}
+  };
+  document.getElementById('btn-prev-part').onclick=()=>jumpAdjPart(-1);
+  document.getElementById('btn-next-part').onclick=()=>jumpAdjPart(1);
+  nav.classList.remove('hidden');
+}
+function syncQuizPartNav(){
+  const nav=document.getElementById('quiz-part-nav'),sel=document.getElementById('quiz-part-select');
+  if(!nav||nav.classList.contains('hidden'))return;
+  const q=state.quizQuestions[state.currentIndex];if(!q)return;
+  sel.value=q.sectionName;
+  const parts=getQuizPartsList(),pIdx=parts.findIndex(p=>p.key===q.sectionName);
+  document.getElementById('btn-prev-part').disabled=(pIdx<=0);
+  document.getElementById('btn-next-part').disabled=(pIdx<0||pIdx>=parts.length-1);
+}
+
+function toggleQuestionsGrid(){
+  const gridContainer=document.getElementById('questions-grid-container');if(!gridContainer)return;
+  gridContainer.classList.toggle('show');
+  if(gridContainer.classList.contains('show'))renderGridButtons();
+}
+function renderGridButtons(){
+  const gridDiv=document.getElementById('q-grid-buttons');if(!gridDiv)return;
+  gridDiv.innerHTML='';
+  const groups=[],map=new Map();
+  state.quizQuestions.forEach((q,i)=>{
+    if(!map.has(q.sectionName)){
+      const sec=QUESTION_BANK.find(s=>s.name===q.sectionName);
+      const enTitle=sec?sec.nameEn:q.sectionName;
+      const g={title:enTitle,items:[]};
+      map.set(q.sectionName,g);
+      groups.push(g);
+    }
+    map.get(q.sectionName).items.push({q,i});
+  });
+  groups.forEach(grp=>{
+    const t=document.createElement('div');t.className='q-grid-group-title';t.textContent=grp.title;
+    gridDiv.appendChild(t);
+    const grid=document.createElement('div');grid.className='q-grid';
+    grp.items.forEach(item=>{
+      const q=item.q,i=item.i;
+      const btn=document.createElement('button');btn.className='grid-btn';
+      btn.textContent=(groups.length>1?q.num:i+1);
+      const st=state.questionStates[i];
+      if(i===state.currentIndex)btn.classList.add('current');
+      if(st&&st.answered)btn.classList.add(st.isCorrect?'answered-correct':'answered-wrong');
+      btn.onclick=()=>goToSpecificQuestion(i);
+      grid.appendChild(btn);
+    });
+    gridDiv.appendChild(grid);
+  });
+}
+function goToSpecificQuestion(targetIndex){if(targetIndex>=0&&targetIndex<state.quizQuestions.length){state.currentIndex=targetIndex;renderQuestion();}}
+
+function renderQuestion(){
+  const idx=state.currentIndex,q=state.quizQuestions[idx],st=state.questionStates[idx];
+  state.answered=st.answered;state.selectedOptionIdx=st.selectedOption;
+  const total=state.quizQuestions.length;
+  document.getElementById('quiz-position').innerHTML=`<i class="fas fa-question-circle"></i> ${idx+1} / ${total}`;
+  document.getElementById('quiz-score').innerHTML=`<i class="fas fa-check-circle" style="color:var(--success);"></i> ${state.correctCount} <i class="fas fa-times-circle" style="color:var(--danger);margin-right:4px;"></i> ${state.wrongCount}`;
+  document.getElementById('progress-bar').style.width=(idx/total*100)+'%';
+  const qIsTF=isTFQuestion(q);
+  let tagText=`<i class="fas fa-tag"></i> ${q.sectionName}`;
+  if(qIsTF)tagText+=` <span class="tf-badge">صواب / خطأ</span>`;
+  document.getElementById('q-section-tag').innerHTML=tagText;
+
+  const transBtn=document.getElementById('btn-toggle-trans');
+  if(transBtn)transBtn.innerHTML=state.showTranslation?'<i class="fas fa-language"></i> ترجمة':'<i class="fas fa-language"></i> EN فقط';
+
+  const gridToggleBtn=document.getElementById('btn-toggle-grid'),gridContainer=document.getElementById('questions-grid-container');
+  if(state.mode==='practice'){if(gridToggleBtn)gridToggleBtn.style.display='inline-flex';if(gridContainer&&gridContainer.classList.contains('show'))renderGridButtons();}
+  else{if(gridToggleBtn)gridToggleBtn.style.display='none';if(gridContainer)gridContainer.classList.remove('show');}
+
+  wrapEnglishText(`${q.num}. ${q.en}`,document.getElementById('q-en'));
+  const qAr=document.getElementById('q-ar');
+  if(state.showTranslation&&q.ar){qAr.textContent=q.ar;qAr.style.display='block';}
+  else{qAr.textContent='';qAr.style.display='none';}
+
+  const opts=document.getElementById('options');opts.innerHTML='';
+  opts.classList.toggle('tf-grid', qIsTF);
+  q.options.forEach((opt,i)=>{
+    const div=document.createElement('div');div.className='option';div.dataset.idx=i;div.dataset.correct=opt.correct?'true':'false';
+    const enDiv=document.createElement('div');enDiv.className='opt-en';wrapEnglishText(opt.en,enDiv);
+    const arDiv=document.createElement('div');arDiv.className='opt-ar';arDiv.textContent=opt.ar||'';arDiv.style.display=(state.showTranslation&&opt.ar)?'block':'none';
+    const mark=document.createElement('span');mark.className='mark';
+    div.appendChild(enDiv);div.appendChild(arDiv);div.appendChild(mark);
+    div.onclick=()=>onOptionClick(i);
+    opts.appendChild(div);
+  });
+
+  if(st.answered){
+    const chosenIdxs=st.chosenIdxs;
+    document.querySelectorAll('.option').forEach(el=>{
+      const idxOpt=parseInt(el.dataset.idx);el.classList.add('disabled');
+      if(el.dataset.correct==='true'){el.classList.add('correct');}
+      else if(chosenIdxs.includes(idxOpt)){el.classList.add('wrong');}
+      if(st.selectedOption===idxOpt)el.classList.add('selected');
+    });
+    const fb=document.getElementById('feedback');fb.classList.remove('hidden');fb.className='feedback-box '+(st.isCorrect?'correct':'wrong');
+    let correctLabels=qIsTF?((q.options.find(o=>o.correct)||{}).en==='True'?'True (صواب)':'False (خطأ)'):q.options.map(o=>o.correct?o.en:null).filter(Boolean).join('، ');
+    fb.innerHTML=`<div class="fb-title">${st.isCorrect?'✅ صحيحة!':'❌ غلط'}</div>${!st.isCorrect?`<div><b>الصح:</b> ${correctLabels}</div>`:''}<div class="fb-explain">💡 ${q.explain_ar||''}</div>`;
+  }else{
+    document.getElementById('feedback').classList.add('hidden');document.getElementById('feedback').innerHTML='';
+  }
+
+  const nextBtn=document.getElementById('btn-next'),prevBtn=document.getElementById('btn-prev');
+  prevBtn.disabled=(idx===0);const isLast=idx===total-1;
+  if(state.mode==='test'){
+    nextBtn.disabled=(state.selectedOptionIdx===null);
+    nextBtn.innerHTML=`<i class="fas fa-arrow-left"></i> ${isLast?'إنهاء ✅':'التالي ⬅️'}`;
+    nextBtn.onclick=()=>{
+      if(state.selectedOptionIdx===null)return;
+      if(!state.answered){
+        const q2=state.quizQuestions[state.currentIndex];
+        const isCorrect=isTFQuestion(q2)?((document.querySelector(`.option[data-idx="${state.selectedOptionIdx}"]`)||{}).dataset?.correct==='true'):q2.options[state.selectedOptionIdx].correct;
+        finalizeAnswer(isCorrect,[state.selectedOptionIdx]);
+      }
+      if(state.currentIndex<state.quizQuestions.length-1){state.currentIndex++;renderQuestion();}else{showResults();}
+    };
+  }else{
+    nextBtn.disabled=false;
+    nextBtn.innerHTML=isLast?`<i class="fas fa-flag-checkered"></i> إنهاء`:`<i class="fas fa-arrow-left"></i> التالي`;
+    nextBtn.onclick=()=>{
+      if(!state.answered){alert('يجب اختيار إجابة أولاً!');return;}
+      if(state.currentIndex<state.quizQuestions.length-1){state.currentIndex++;renderQuestion();}else{showResults();}
+    };
+  }
+  syncQuizPartNav();
+  if(!st.answered)startTimer();else stopTimer();
+}
+
+function onOptionClick(i){
+  if(state.answered)return;state.selectedOptionIdx=i;
+  document.querySelectorAll('.option').forEach(el=>el.classList.remove('selected'));
+  document.querySelector(`.option[data-idx="${i}"]`).classList.add('selected');
+  if(state.mode==='test'){document.getElementById('btn-next').disabled=false;}else{submitSingleAnswer(i);}
+}
+function submitSingleAnswer(i){
+  const q=state.quizQuestions[state.currentIndex];
+  const isCorrect=isTFQuestion(q)?(document.querySelector(`.option[data-idx="${i}"]`).dataset.correct==='true'):!!q.options[i].correct;
+  finalizeAnswer(isCorrect,[i]);
+}
+function finalizeAnswer(isCorrect,chosenIdxs){
+  stopTimer();state.answered=true;
+  const idx=state.currentIndex,st=state.questionStates[idx],q=state.quizQuestions[idx];
+  st.selectedOption=state.selectedOptionIdx;st.answered=true;st.isCorrect=isCorrect;st.chosenIdxs=chosenIdxs;
+  if(isCorrect)state.correctCount++;else state.wrongCount++;
+  const p=loadProgress(),key=qid(q.sectionName,q.num);
+  p.attempted=p.attempted||{};p.mistakes=p.mistakes||{};p.attempted[key]=isCorrect?'correct':'wrong';
+  if(isCorrect)delete p.mistakes[key];else p.mistakes[key]=true;
+  saveProgress(p);
+  if(!isCorrect)state.sessionMistakes.push({q,chosenIdxs});
+  renderQuestion();
+}
+function previousQuestion(){if(state.currentIndex>0){state.currentIndex--;renderQuestion();}}
+
+function showResults(){
+  stopTimer();document.getElementById('screen-quiz').classList.remove('active');
+  document.getElementById('screen-results').classList.add('active');document.getElementById('mistakes-list-wrap').classList.add('hidden');
+  const total=state.quizQuestions.length,pct=total?Math.round((state.correctCount/total)*100):0;
+  document.getElementById('result-pct').textContent=pct+'%';document.getElementById('score-circle').style.setProperty('--pct',pct);
+  document.getElementById('res-total').textContent=total;document.getElementById('res-correct').textContent=state.correctCount;document.getElementById('res-wrong').textContent=state.wrongCount;
+  document.getElementById('btn-show-mistakes').classList.toggle('hidden',state.sessionMistakes.length===0);
+}
+
+function showMistakesList(){
+  const wrap=document.getElementById('mistakes-list-wrap'),list=document.getElementById('mistakes-list');list.innerHTML='';
+  state.sessionMistakes.forEach(m=>{
+    const q=m.q;let yourAnswers='',correctAnswers='';
+    if(isTFQuestion(q)){
+      yourAnswers=m.chosenIdxs.length?m.chosenIdxs.map(i=>i===0?'True (صواب)':'False (خطأ)').join('، '):'لم تُجب (انتهى الوقت)';
+      correctAnswers=(q.options.find(o=>o.correct)||{}).en==='True'?'True (صواب)':'False (خطأ)';
+    }else{
+      yourAnswers=m.chosenIdxs.length?m.chosenIdxs.map(i=>q.options[i].en).join('، '):'لم تُجب (انتهى الوقت)';
+      correctAnswers=q.options.map(o=>o.correct?o.en:null).filter(Boolean).join('، ');
+    }
+    const div=document.createElement('div');div.className='mistake-item';
+    const toggleBtn=document.createElement('button');toggleBtn.className='mistake-toggle';toggleBtn.innerHTML='<i class="fas fa-eye"></i> عرض السؤال';
+    const detailDiv=document.createElement('div');detailDiv.className='mistake-detail';detailDiv.style.display='none';
+    const qHeader=document.createElement('div');qHeader.style.fontWeight='bold';qHeader.style.marginBottom='8px';qHeader.textContent=`${q.num}. ${q.en}`;detailDiv.appendChild(qHeader);
+    if(q.ar){const qArH=document.createElement('div');qArH.style.color='var(--muted)';qArH.style.marginBottom='8px';qArH.style.direction='rtl';qArH.style.textAlign='right';qArH.textContent=q.ar;detailDiv.appendChild(qArH);}
+    const optsDiv=document.createElement('div');
+    q.options.forEach((opt,i)=>{
+      const row=document.createElement('div');row.className='opt-row';
+      const label=document.createElement('span');label.className='opt-label';label.textContent=opt.en+(opt.ar?' — '+opt.ar:'');
+      const status=document.createElement('span');status.className='opt-status';
+      if(opt.correct){status.textContent='✓';status.style.color='var(--success)';}
+      else if(m.chosenIdxs.includes(i)){status.textContent='✗';status.style.color='var(--danger)';}
+      else{status.textContent='—';status.style.color='var(--muted)';}
+      row.appendChild(label);row.appendChild(status);optsDiv.appendChild(row);
+    });
+    detailDiv.appendChild(optsDiv);
+    const explainDiv=document.createElement('div');explainDiv.style.marginTop='8px';explainDiv.style.fontStyle='italic';explainDiv.style.color='var(--muted)';explainDiv.style.direction='rtl';explainDiv.style.textAlign='right';explainDiv.textContent=`💡 ${q.explain_ar||''}`;detailDiv.appendChild(explainDiv);
+    toggleBtn.onclick=()=>{const vis=detailDiv.style.display!=='none';detailDiv.style.display=vis?'none':'block';toggleBtn.innerHTML=vis?'<i class="fas fa-eye"></i> عرض السؤال':'<i class="fas fa-eye-slash"></i> إخفاء السؤال';};
+    div.innerHTML=`<div class="m-q">${q.num}. ${q.en}</div><div class="m-you">إجابتك: ${yourAnswers}</div><div class="m-correct">الصح: ${correctAnswers}</div>`;
+    div.appendChild(toggleBtn);div.appendChild(detailDiv);list.appendChild(div);
+  });
+  wrap.classList.remove('hidden');wrap.scrollIntoView({behavior:'smooth'});
+}
+
+function stopTimer(){if(state.timerInterval){clearInterval(state.timerInterval);state.timerInterval=null;}const b=document.getElementById('timer-badge');b.classList.add('hidden');b.classList.remove('warn','danger');}
+function startTimer(){stopTimer();if(!state.timerSeconds||state.timerSeconds<=0)return;const badge=document.getElementById('timer-badge');state.timeLeft=state.timerSeconds;badge.classList.remove('hidden','warn','danger');badge.innerHTML=`<i class="fas fa-hourglass-half"></i> ${state.timeLeft}`;state.timerInterval=setInterval(()=>{state.timeLeft--;if(state.timeLeft<=0){badge.innerHTML=`<i class="fas fa-hourglass-end"></i> 0`;stopTimer();onTimeUp();return;}badge.innerHTML=`<i class="fas fa-hourglass-half"></i> ${state.timeLeft}`;badge.classList.toggle('warn',state.timeLeft<=3&&state.timeLeft>1);badge.classList.toggle('danger',state.timeLeft<=1);},1000);}
+function onTimeUp(){if(state.answered)return;finalizeAnswer(false,state.selectedOptionIdx!==null?[state.selectedOptionIdx]:[]);}
+
+function getMaleEnglishVoice(){if(maleEnglishVoice)return maleEnglishVoice;const voices=window.speechSynthesis.getVoices();let v=voices.find(v=>v.lang==='en-US'&&v.name.toLowerCase().includes('male'))||voices.find(v=>v.lang==='en-GB'&&v.name.toLowerCase().includes('male'))||voices.find(v=>v.lang.startsWith('en')&&v.name.toLowerCase().includes('male'))||voices.find(v=>v.lang.startsWith('en'));maleEnglishVoice=v;return v;}
+function speakWord(word){if(!window.speechSynthesis)return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(word);u.lang='en-US';u.rate=.7;u.pitch=1;u.volume=1;const v=getMaleEnglishVoice();if(v)u.voice=v;window.speechSynthesis.speak(u);}
+
+function wrapEnglishText(text,container){
+  if(!container)return;container.innerHTML='';if(!text)return;
+  const tempDiv=document.createElement('div');tempDiv.innerHTML=text;
+  function processNodes(node,target){
+    node.childNodes.forEach(child=>{
+      if(child.nodeType===Node.TEXT_NODE){
+        const words=child.textContent.split(' ');
+        words.forEach((word,idx)=>{
+          if(word.trim()===''){target.appendChild(document.createTextNode(' '));return;}
+          const span=document.createElement('span');span.className='word-en';span.textContent=word;
+          let pressTimer=null;
+          const startPress=()=>{pressTimer=setTimeout(()=>{speakWord(word.replace(/[^a-zA-Z]/g,''));span.classList.add('speaking');setTimeout(()=>span.classList.remove('speaking'),600);const hint=document.getElementById('speech-hint');hint.textContent=`🔊 ${word}`;hint.classList.add('show');setTimeout(()=>hint.classList.remove('show'),900);},800);};
+          const endPress=()=>{if(pressTimer){clearTimeout(pressTimer);pressTimer=null;}};
+          span.addEventListener('pointerdown',startPress);span.addEventListener('pointerup',endPress);span.addEventListener('pointerleave',endPress);
+          span.addEventListener('touchstart',startPress,{passive:true});span.addEventListener('touchend',endPress,{passive:true});
+          target.appendChild(span);
+          if(idx<words.length-1)target.appendChild(document.createTextNode(' '));
+        });
+      }else if(child.nodeType===Node.ELEMENT_NODE){
+        const clone=child.cloneNode(false);target.appendChild(clone);processNodes(child,clone);
+      }
+    });
+  }
+  processNodes(tempDiv,container);
+}
+
+// === نظام تصدير وطباعة PDF (10 أسئلة لكل صفحة + خط EN 20px و AR 16px) ===
+function loadScriptOnce(src){if(document.querySelector('script[src="'+src+'"]'))return;const s=document.createElement('script');s.src=src;document.head.appendChild(s);}
+loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+
+let pdfTargetSections=[],pdfGenerating=false,pdfCancelRequested=false;
+const QUESTIONS_PER_PAGE=10;
+
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function getMatchedLectureTitle(indices){
+  const groups=document.querySelectorAll('#section-list .lecture-group');
+  for(let g=0;g<groups.length;g++){
+    const gIdxs=Array.from(groups[g].querySelectorAll('.section-item')).map(el=>parseInt(el.dataset.idx));
+    if(gIdxs.length===indices.length&&gIdxs.every((v,i)=>v===indices[i])){
+      const t=groups[g].querySelector('.lec-title');
+      return t?t.textContent:'';
+    }
+  }
+  return '';
+}
+function getPdfSelectionTitle(indices){
+  const lecTitle=getMatchedLectureTitle(indices);
+  if(lecTitle)return lecTitle;
+  if(indices.length===1&&QUESTION_BANK[indices[0]]){
+    const s=QUESTION_BANK[indices[0]];
+    return (s.lectureShort?s.lectureShort+' — ':'')+s.nameEn;
+  }
+  return 'عدد '+indices.length+' أجزاء مختارة';
+}
+function openPdfModalForSelected(){
+  const activeEls=document.querySelectorAll('#section-list .section-item.active');
+  if(!activeEls.length){alert('اختار جزء واحد على الأقل لتحميله!');return;}
+  openPdfModal(Array.from(activeEls).map(el=>parseInt(el.dataset.idx)));
+}
+function openPdfModal(sectionIndices){
+  if(pdfGenerating)return;
+  pdfTargetSections=(sectionIndices||[]).slice();
+  const totalQ=pdfTargetSections.reduce((sum,idx)=>sum+(QUESTION_BANK[idx]?QUESTION_BANK[idx].questions.length:0),0);
+  document.getElementById('pdfModalTargetInfo').innerHTML='<b>المحتوى:</b> '+esc(getPdfSelectionTitle(pdfTargetSections))+'<br><b>إجمالي الأسئلة:</b> '+totalQ+' سؤال';
+  document.getElementById('pdfIncludeArabic').checked=state.showTranslation;
+  document.getElementById('pdfProgressWrap').classList.remove('show');
+  document.getElementById('pdfProgressFill').style.width='0%';
+  document.getElementById('btnDirectPdf').disabled=false;
+  document.getElementById('btnPrintPdf').disabled=false;
+  document.getElementById('btnCancelPdf').classList.add('hidden');
+  document.getElementById('pdfModal').classList.add('show');
+}
+function closePdfModal(){if(pdfGenerating)return;document.getElementById('pdfModal').classList.remove('show');}
+function cancelPdfGeneration(){pdfCancelRequested=true;document.getElementById('pdfProgressText').textContent='جارٍ الإلغاء...';}
+function setPdfBusyUI(busy){
+  pdfGenerating=busy;
+  document.getElementById('btnDirectPdf').disabled=busy;
+  document.getElementById('btnPrintPdf').disabled=busy;
+  document.getElementById('btnCancelPdf').classList.toggle('hidden',!busy);
+  document.getElementById('pdfProgressWrap').classList.toggle('show',busy);
+}
+function getPdfOpts(){
+  const mode=(document.querySelector('input[name="pdfAnswerMode"]:checked')||{}).value||'solved';
+  const includeArabic=document.getElementById('pdfIncludeArabic').checked;
+  return{mode,includeArabic};
+}
+function collectItems(indices){
+  const items=[],multi=indices.length>1;let gNum=1;
+  indices.forEach(sIdx=>{
+    const sec=QUESTION_BANK[sIdx];if(!sec)return;
+    sec.questions.forEach((q,qIdx)=>{
+      items.push({q,num:multi?gNum:q.num,isFirstInPart:(multi&&qIdx===0),part:sec});
+      gNum++;
+    });
+  });
+  return items;
+}
+function buildHeader(title,totalQ,mode){
+  const mLabel=mode==='solved'?'محلول بالشرح':(mode==='exam_key'?'امتحان + مفتاح إجابة':'امتحان فقط');
+  return '<div class="pdf-doc-header"><div><h2>'+esc(title)+'</h2></div><div class="pdf-meta">الأسئلة: '+totalQ+' | '+mLabel+' | MR. YASSIN THARWAT</div></div>';
+}
+function buildPartBanner(part){
+  const titleEn=(part.lectureShort?part.lectureShort+' — ':'')+part.nameEn;
+  return '<div class="pdf-part-banner"><div class="pb-en">'+esc(titleEn)+'</div><div class="pb-ar">'+esc(part.name)+' ('+part.questions.length+')</div></div>';
+}
+function buildQHtml(q,displayNum,opts){
+  const isSolved=(opts.mode==='solved'),qTF=isTFQuestion(q);
+  const tag=qTF?'<span class="pdf-q-tag-inline">T/F</span>':'';
+  let html='<div class="pdf-q-card"><div class="pdf-q-en">'+displayNum+'. '+esc(q.en)+tag+'</div>';
+  if(opts.includeArabic&&q.ar)html+='<div class="pdf-q-ar">'+esc(q.ar)+'</div>';
+  html+='<div class="pdf-opts'+(qTF?' pdf-opts-tf':'')+'">';
+  (q.options||[]).forEach(o=>{
+    const cls=(isSolved&&o.correct)?'pdf-opt correct':'pdf-opt';
+    const mark=(isSolved&&o.correct)?' ✓':'';
+    html+='<div class="'+cls+'"><div class="pdf-opt-en">'+esc(o.en)+mark+'</div>'+((opts.includeArabic&&o.ar)?'<div class="pdf-opt-ar">'+esc(o.ar)+'</div>':'')+'</div>';
+  });
+  html+='</div>';
+  if(isSolved&&q.explain_ar)html+='<div class="pdf-explain">💡 '+esc(q.explain_ar)+'</div>';
+  html+='</div>';
+  return html;
+}
+function shortAns(q){
+  if(isTFQuestion(q)){const t=q.options.find(o=>o.correct);return t&&/^true$/i.test(t.en.trim())?'T':'F';}
+  const idx=(q.options||[]).findIndex(o=>o.correct);
+  return idx<0?'-':(['A','B','C','D'][idx]||String(idx+1));
+}
+function buildTenPerPageHtmlList(indices,opts){
+  const items=collectItems(indices),titleName=getPdfSelectionTitle(indices),pages=[];
+  for(let start=0;start<items.length;start+=QUESTIONS_PER_PAGE){
+    const chunk=items.slice(start,start+QUESTIONS_PER_PAGE);
+    let inner=(start===0?buildHeader(titleName,items.length,opts.mode):'')+'<div class="pdf-q-grid">';
+    chunk.forEach(it=>{
+      if(it.isFirstInPart)inner+=buildPartBanner(it.part);
+      inner+=buildQHtml(it.q,it.num,opts);
+    });
+    inner+='</div>';
+    pages.push(inner);
+  }
+  if(opts.mode==='exam_key'&&items.length>0){
+    let keyHtml='<div class="pdf-key-title">مفتاح الإجابات (Answer Key)</div><div class="pdf-key-grid">';
+    items.forEach(it=>{keyHtml+='<div class="pdf-key-item">'+it.num+': '+esc(shortAns(it.q))+'</div>';});
+    keyHtml+='</div>';
+    pages.push(keyHtml);
+  }
+  return pages;
+}
+function getFileName(indices){
+  const lecTitle=getMatchedLectureTitle(indices);
+  if(lecTitle)return(lecTitle.replace(/[^a-zA-Z0-9]+/g,'_').replace(/^_+|_+$/g,'')||'Fundamentals_Nursing_QBank')+'.pdf';
+  if(indices.length===1&&QUESTION_BANK[indices[0]]){
+    const slug=QUESTION_BANK[indices[0]].nameEn.replace(/[^a-zA-Z0-9]+/g,'_').replace(/^_+|_+$/g,'');
+    return(slug||'Fundamentals_Part')+'.pdf';
+  }
+  return'Fundamentals_Nursing_QBank_'+indices.length+'_Parts.pdf';
+}
+async function generateDirectPdf(){
+  if(!pdfTargetSections.length)return;
+  if(typeof html2canvas==='undefined'||!window.jspdf||!window.jspdf.jsPDF){
+    alert('مكتبة إنشاء PDF المباشر غير متاحة بدون نت. هيتم فتح الطباعة والحفظ كـ PDF من المتصفح.');
+    await printAsPdf();return;
+  }
+  const opts=getPdfOpts(),pagesHtml=buildTenPerPageHtmlList(pdfTargetSections,opts);
+  pdfCancelRequested=false;setPdfBusyUI(true);
+  const progText=document.getElementById('pdfProgressText'),progFill=document.getElementById('pdfProgressFill');
+  progText.textContent='جارٍ تجهيز الصفحات (10 أسئلة/صفحة)...';progFill.style.width='15%';
+  const staging=document.createElement('div');
+  staging.style.cssText='position:fixed;left:-12000px;top:0;width:1400px;background:#fff;z-index:-1;';
+  document.body.appendChild(staging);
+  const box=document.createElement('div');box.className='pdf-page-box';staging.appendChild(box);
+  try{
+    const jsPDF=window.jspdf.jsPDF,pdf=new jsPDF({orientation:'p',unit:'mm',format:'a4'}),total=pagesHtml.length;
+    for(let p=0;p<total;p++){
+      if(pdfCancelRequested){setPdfBusyUI(false);return;}
+      progText.textContent='جارٍ إنشاء صفحة '+(p+1)+' من '+total+'...';
+      progFill.style.width=(20+Math.round(((p+1)/total)*75))+'%';
+      box.innerHTML=pagesHtml[p]+'<div class="pdf-page-footer"><span>صفحة '+(p+1)+' من '+total+'</span><span>Created by MR. YASSIN THARWAT</span></div>';
+      await new Promise(r=>setTimeout(r,15));
+      const canvas=await html2canvas(box,{scale:1.5,useCORS:true,backgroundColor:'#ffffff',logging:false,windowWidth:1400});
+      const imgData=canvas.toDataURL('image/jpeg',0.88);
+      let pageW=210,pageH=297,imgW=pageW,imgH=(canvas.height*imgW)/canvas.width,x=0;
+      if(imgH>pageH){const ratio=pageH/imgH;imgH=pageH;imgW=pageW*ratio;x=(pageW-imgW)/2;}
+      if(p>0)pdf.addPage();
+      pdf.addImage(imgData,'JPEG',x,0,imgW,imgH);
+    }
+    progFill.style.width='100%';progText.textContent='تم تجهيز الملف ('+total+' صفحات)!';
+    pdf.save(getFileName(pdfTargetSections));
+    setTimeout(()=>{setPdfBusyUI(false);closePdfModal();},500);
+  }catch(err){
+    setPdfBusyUI(false);await printAsPdf();
+  }finally{
+    if(staging.parentNode)staging.parentNode.removeChild(staging);
+  }
+}
+async function printAsPdf(){
+  if(!pdfTargetSections.length)return;
+  const opts=getPdfOpts(),pagesHtml=buildTenPerPageHtmlList(pdfTargetSections,opts),total=pagesHtml.length;
+  document.getElementById('print-area').innerHTML=pagesHtml.map((pageContent,p)=>
+    '<div class="pdf-print-page"><div class="pdf-page-box">'+pageContent+
+    '<div class="pdf-page-footer"><span>صفحة '+(p+1)+' من '+total+'</span><span>Created by MR. YASSIN THARWAT</span></div>'+
+    '</div></div>'
+  ).join('');
+  document.getElementById('pdfModal').classList.remove('show');
+  setTimeout(()=>{window.print();},150);
+}
+
+document.addEventListener('click',function(e){const btn=e.target.closest('.big-btn');if(!btn)return;const rect=btn.getBoundingClientRect();const ripple=document.createElement('span');ripple.className='ripple';const size=Math.max(rect.width,rect.height);ripple.style.width=ripple.style.height=size+'px';ripple.style.left=(e.clientX-rect.left-size/2)+'px';ripple.style.top=(e.clientY-rect.top-size/2)+'px';btn.appendChild(ripple);setTimeout(()=>ripple.remove(),500);});
+
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',enterApp);}else{enterApp();}
+</script>
+</body>
+</html>
