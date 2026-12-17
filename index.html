@@ -4907,5 +4907,113 @@ addFundamentalsLecture({
   });
 })();
 </script>
+  <script>
+(function () {
+  if (window._LECTURE_5_6_QS_SPLIT_DONE) return;
+  window._LECTURE_5_6_QS_SPLIT_DONE = true;
+
+  var RULES = {
+    "Asepsis and Infection Control": {
+      "العدوى والعدوى المكتسبة من المستشفى وسلسلة العدوى": {
+        subAr: "العدوى وسلسلة العدوى — الأسئلة اللي كانت في المحاضرة",
+        subEn: "Nosocomial & Susceptible Host (Lecture Questions)",
+        matches: [
+          "A patient develops a urinary tract infection after insertion of a urinary catheter",
+          "Which of the following patients is considered a susceptible host?"
+        ]
+      },
+      "كسر سلسلة العدوى": {
+        subAr: "كسر سلسلة العدوى — الأسئلة اللي كانت في المحاضرة",
+        subEn: "Breaking the Chain of Infection (Lecture Questions)",
+        matches: [
+          "Why should a nurse avoid allowing suction and drainage containers",
+          "A nurse is changing a wound dressing contaminated with blood.",
+          "Why should a nurse place wet contaminated dressings in moisture-proof bags?",
+          "When should standard (aseptic) precautions be applied?",
+          "During a procedure with anticipated splashing or sprays of body fluids"
+        ]
+      },
+      "مواقع وأسباب العدوى المكتسبة من المستشفى ومراحل العدوى": {
+        subAr: "مواقع وأسباب عدوى المستشفيات ومراحلها — الأسئلة اللي كانت في المحاضرة",
+        subEn: "CAUTI & Stages of Infection (Lecture Questions)",
+        matches: [
+          "Which of the following increases the risk of catheter-associated urinary tract infection",
+          "Why should the urinary drainage bag be kept below bladder level?",
+          "During which stage do the characteristic signs and symptoms of infection become most evident?",
+          "A patient gradually regains strength after an infection and returns to the pre-illness state."
+        ]
+      }
+    },
+    "Pain Management": {
+      "العوامل المؤثرة على استجابة الألم": {
+        subAr: "العوامل المؤثرة على استجابة الألم — الأسئلة اللي كانت في المحاضرة",
+        subEn: "Factors Affecting Pain Response (Lecture Question)",
+        matches: [
+          "A patient does not complain of pain because he believes that expressing pain is a sign of weakness."
+        ]
+      }
+    }
+  };
+
+  function isMatch(q, patterns) {
+    var txt = (q && q.en) || "";
+    return patterns.some(function (p) { return txt.indexOf(p) !== -1; });
+  }
+
+  var allLecs = LECTURES.map(function (lec) {
+    var lecRules = RULES[lec.origName];
+    var newParts = [];
+
+    lec.partIndices.forEach(function (pi) {
+      var s = QUESTION_BANK[pi];
+      var partCopy = {
+        name: s.name,
+        nameEn: s.nameEn,
+        questions: s.questions.slice(),
+        explain: EXPLAINS[s.name]
+      };
+
+      if (lecRules && lecRules[s.name]) {
+        var rule = lecRules[s.name];
+        var lecQs = [];
+        var restQs = [];
+        partCopy.questions.forEach(function (q) {
+          if (isMatch(q, rule.matches)) lecQs.push(q);
+          else restQs.push(q);
+        });
+
+        partCopy.questions = restQs;
+        newParts.push(partCopy);
+
+        if (lecQs.length) {
+          newParts.push({
+            name: rule.subAr,
+            nameEn: rule.subEn,
+            questions: lecQs,
+            explain: EXPLAINS[lec.origName]
+          });
+        }
+      } else {
+        newParts.push(partCopy);
+      }
+    });
+
+    return {
+      nameEn: lec.nameEn,
+      shortName: lec.shortName,
+      origName: lec.origName,
+      explain: EXPLAINS[lec.origName],
+      parts: newParts
+    };
+  });
+
+  QUESTION_BANK.length = 0;
+  LECTURES.length = 0;
+
+  allLecs.forEach(function (lec) {
+    addFundamentalsLecture(lec);
+  });
+})();
+</script>
 </body>
 </html>
